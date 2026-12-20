@@ -20,6 +20,8 @@
     "./hash-generator/index.html",
     "./hash-generator/js/app.js",
     "./hash-generator/js/md5.js",
+    "./icons/ax6-192.png",
+    "./icons/ax6-512.png",
     "./icons/ax6.svg",
     "./image-resizer/index.html",
     "./image-resizer/js/app.js",
