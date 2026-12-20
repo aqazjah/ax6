@@ -82,17 +82,17 @@ Some browser features behave differently when a page is opened directly as a `fi
 - Test Monitor Test separately because it includes legacy third-party libraries and a large local asset set.
 - Do not claim a tool is offline-capable until its external dependencies and browser requirements have been tested.
 
-There is currently no established automated test suite or CI workflow in this repository baseline. Lightweight path/asset validation and smoke tests are planned.
+A lightweight PWA validation script and GitHub Actions workflow are being introduced with the PWA work. They check JavaScript syntax, manifest settings, the complete offline asset list and shared PWA bootstrap coverage across all 23 HTML pages. Browser/device smoke tests remain a separate release requirement.
 
 ## Privacy and dependencies
 
-The inspected tools primarily process user input in the browser. The repository does not show an AX6 application backend or account system. However, third-party resources such as Google Fonts are requested by the browser. Each new dependency must be reviewed for privacy, availability, licensing and offline implications.
+The inspected tools primarily process user input in the browser. The repository does not show an AX6 application backend or account system. The smart-install feature keeps only coarse session and tool-use counters in localStorage on the current device; these counters are used to decide when to show the install prompt and are not sent to AX6. However, third-party resources such as Google Fonts are requested by the browser. Each new dependency must be reviewed for privacy, availability, licensing and offline implications.
 
 ## Roadmap
 
 - Improve the website introduction and tool descriptions.
-- Add an installable Progressive Web App (PWA), with a conservative offline cache strategy.
-- Offer installation guidance only after meaningful repeat use, never immediately on the first visit.
+- [In implementation branch] Add an installable Progressive Web App (PWA) with a versioned service worker and a precache list covering the current local website assets (about 1.84 MB at the verified baseline). External resources such as Google Fonts are not guaranteed offline.
+- [In implementation branch] Offer installation only after both thresholds are met: at least 3 distinct sessions (a new session starts after 30 minutes of inactivity) and 5 meaningful tool uses within a rolling 7-day window. “Not now” snoozes the prompt for 30 days; iOS receives manual Add to Home Screen guidance.
 - Evaluate Android and Windows packages that reuse this repository and the shared web implementation.
 - Publish platform download links only when real, tested release artifacts are available.
 - Add repeatable validation and release automation.
