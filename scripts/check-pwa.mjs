@@ -44,6 +44,8 @@ assert.match(pwa, /7 \* 24 \* 60 \* 60 \* 1000/,
   "Usage qualification window must remain seven days");
 assert.match(pwa, /30 \* 60 \* 1000/,
   "A new usage session must start after 30 minutes of inactivity");
+assert.match(pwa, /currentSlug\(\) \|\| !window\.isSecureContext/,
+  "Install invitation must be limited to the home page and secure contexts");
 assert.match(sw, /precache-manifest\.json/, "Service worker must load the precache manifest");
 
 console.log(`PWA validation passed: ${htmlFiles.length} HTML pages, ${precache.files.length} precache entries.`);
