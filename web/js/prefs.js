@@ -458,6 +458,11 @@
 
   // Register shared PWA resources on every page that loads the common preferences script.
   (function loadPwaSupport() {
+    window.__ax6InstallPromptEvent = null;
+    window.addEventListener("beforeinstallprompt", function (event) {
+      event.preventDefault();
+      window.__ax6InstallPromptEvent = event;
+    });
     var current = document.currentScript;
     if (!current || !current.src || !document.head) return;
     var appRoot = new URL("../", current.src);
