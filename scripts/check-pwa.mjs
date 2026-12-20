@@ -11,8 +11,9 @@ const sw = readFileSync(join(webRoot, "sw.js"), "utf8");
 assert.equal(manifest.start_url, "./", "PWA start_url must remain relative to the web root");
 assert.equal(manifest.scope, "./", "PWA scope must remain relative to the web root");
 assert.equal(manifest.display, "standalone", "PWA must launch as a standalone app");
-assert.ok(manifest.icons.some((icon) => icon.src === "./icons/ax6.svg"), "Manifest must declare the AX6 icon");
-assert.ok(existsSync(join(webRoot, "icons/ax6.svg")), "Declared app icon must exist");
+assert.ok(manifest.icons.some((icon) => icon.src === "./icons/ax6-192.png" && icon.sizes === "192x192"), "Manifest must declare a 192px PNG icon");
+assert.ok(manifest.icons.some((icon) => icon.src === "./icons/ax6-512.png" && icon.sizes === "512x512"), "Manifest must declare a 512px PNG icon");
+assert.ok(existsSync(join(webRoot, "icons/ax6.svg")), "Vector fallback icon must exist");
 
 assert.ok(Array.isArray(precache.files) && precache.files.length > 0, "Precache manifest must contain files");
 const missing = [];
