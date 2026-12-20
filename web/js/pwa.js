@@ -247,5 +247,6 @@
   if (document.readyState === "complete") registerWorker();
   else window.addEventListener("load", registerWorker, { once: true });
 
+  window.addEventListener("pageshow", maybeShowPrompt);
   maybeShowPrompt();
 })();
