@@ -9,7 +9,7 @@
   var IDLE_MS = 30 * 60 * 1000;
   var SNOOZE_MS = 30 * 24 * 60 * 60 * 1000;
   var SHOW_AGAIN_MS = 24 * 60 * 60 * 1000;
-  var deferredPrompt = null;
+  var deferredPrompt = window.__ax6InstallPromptEvent || null;
   var banner = null;
   var iosInstructions = false;
 
