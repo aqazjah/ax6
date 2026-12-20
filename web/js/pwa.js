@@ -100,8 +100,13 @@
 
     var now = Date.now();
     usageState = readState();
-    usageState.session = usageState.session || { id: makeId(), lastSeen: now };
-    usageState.session.lastSeen = now;
+    usageState.sessions = Array.isArray(usageState.sessions) ? usageState.sessions : [];
+    if (!usageState.session || !usageState.session.id || now - usageState.session.lastSeen > IDLE_MS) {
+      usageState.session = { id: makeId(), lastSeen: now };
+      usageState.sessions.push({ id: usageState.session.id, at: now });
+    } else {
+      usageState.session.lastSeen = now;
+    }
     usageState.uses = Array.isArray(usageState.uses) ? usageState.uses : [];
     var key = usageState.session.id + ":" + slug;
     if (!usageState.uses.some(function (item) { return item.key === key; })) {
