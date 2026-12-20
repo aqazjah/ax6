@@ -219,13 +219,24 @@
   document.addEventListener("change", recordMeaningfulUse, true);
   document.addEventListener("click", recordMeaningfulUse, true);
 
-  if ("serviceWorker" in navigator && window.isSecureContext) {
-    window.addEventListener("load", function () {
+  function updateThemeColor() {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = document.documentElement.getAttribute("data-theme") === "light" ? "#f3f5f7" : "#0b0f14";
+  }
+
+  document.addEventListener("ax6:prefs", updateThemeColor);
+  updateThemeColor();
+
+  function registerWorker() {
+    if ("serviceWorker" in navigator && window.isSecureContext) {
       navigator.serviceWorker.register(SW_URL, { scope: root.pathname }).catch(function () {
         // PWA features remain optional if the host does not support service workers.
       });
-    });
+    }
   }
+
+  if (document.readyState === "complete") registerWorker();
+  else window.addEventListener("load", registerWorker, { once: true });
 
   maybeShowPrompt();
 })();
