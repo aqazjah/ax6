@@ -63,11 +63,12 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith((async () => {
-    const cached = await caches.match(request);
+    const runtime = await caches.open(RUNTIME_CACHE);
+    const shell = await caches.open(SHELL_CACHE);
+    const cached = await runtime.match(request) || await shell.match(request);
     const update = fetch(request).then(async (fresh) => {
       if (fresh && fresh.ok && (fresh.type === "basic" || fresh.type === "default")) {
-        const cache = await caches.open(RUNTIME_CACHE);
-        await cache.put(request, fresh.clone());
+        await runtime.put(request, fresh.clone());
       }
       return fresh;
     }).catch(() => cached);
