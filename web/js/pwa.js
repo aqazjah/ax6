@@ -77,7 +77,9 @@
   }
 
   function isIOS() {
-    return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+    var ua = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var ipadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    return (ua || ipadOS) && !window.MSStream;
   }
 
   function translate(key, fallback) {
@@ -179,7 +181,7 @@
   }
 
   function maybeShowPrompt() {
-    if (!eligible() || isInstalled()) return;
+    if (!window.isSecureContext || !eligible() || isInstalled()) return;
     var state = readState();
     var now = Date.now();
     if (state.installed || (state.snoozeUntil && state.snoozeUntil > now)) return;
