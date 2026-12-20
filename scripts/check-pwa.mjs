@@ -37,6 +37,8 @@ const htmlFiles = walk(webRoot).filter((file) => file.endsWith(".html"));
 assert.equal(htmlFiles.length, 23, "Expected homepage plus 22 tool pages");
 const pagesWithoutPrefs = htmlFiles.filter((file) => !readFileSync(file, "utf8").includes("prefs.js"));
 assert.deepEqual(pagesWithoutPrefs, [], "Every page must load the shared preferences/PWA bootstrap");
+const pagesWithoutManifest = htmlFiles.filter((file) => !/rel="manifest"/i.test(readFileSync(file, "utf8")));
+assert.deepEqual(pagesWithoutManifest, [], "Every page must link the web app manifest in its HTML");
 
 assert.match(pwa, /state\.sessions\.length >= 3 && state\.uses\.length >= 5/,
   "Smart install prompt must require both repeated sessions and meaningful tool use");
