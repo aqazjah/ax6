@@ -187,7 +187,8 @@
   }
 
   function maybeShowPrompt() {
-    if (!window.isSecureContext || !eligible() || isInstalled()) return;
+    // Keep tool workflows uninterrupted; show the install invitation on the home page only.
+    if (currentSlug() || !window.isSecureContext || !eligible() || isInstalled()) return;
     var state = readState();
     var now = Date.now();
     if (state.installed || (state.snoozeUntil && state.snoozeUntil > now)) return;
