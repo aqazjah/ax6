@@ -174,10 +174,9 @@
       promptEvent.prompt();
       var choice = await promptEvent.userChoice;
       var state = readState();
+      state.snoozeUntil = Date.now() + SNOOZE_MS;
       if (choice && choice.outcome === "accepted") {
         state.installRequested = true;
-      } else {
-        state.snoozeUntil = Date.now() + SNOOZE_MS;
       }
       saveState(state);
       hideBanner();
