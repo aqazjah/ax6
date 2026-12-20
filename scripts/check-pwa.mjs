@@ -42,6 +42,8 @@ assert.match(pwa, /state\.sessions\.length >= 3 && state\.uses\.length >= 5/,
   "Smart install prompt must require both repeated sessions and meaningful tool use");
 assert.match(pwa, /7 \* 24 \* 60 \* 60 \* 1000/,
   "Usage qualification window must remain seven days");
+assert.match(pwa, /30 \* 60 \* 1000/,
+  "A new usage session must start after 30 minutes of inactivity");
 assert.match(sw, /precache-manifest\.json/, "Service worker must load the precache manifest");
 
 console.log(`PWA validation passed: ${htmlFiles.length} HTML pages, ${precache.files.length} precache entries.`);
