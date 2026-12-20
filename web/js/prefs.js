@@ -455,4 +455,30 @@
   } else {
     mount();
   }
+
+  // Register shared PWA resources on every page that loads the common preferences script.
+  (function loadPwaSupport() {
+    var current = document.currentScript;
+    if (!current || !current.src || !document.head) return;
+    var appRoot = new URL("../", current.src);
+    var manifest = document.createElement("link");
+    manifest.rel = "manifest";
+    manifest.href = new URL("manifest.webmanifest", appRoot).href;
+    document.head.appendChild(manifest);
+
+    var theme = document.createElement("meta");
+    theme.name = "theme-color";
+    theme.content = "#0b0f14";
+    document.head.appendChild(theme);
+
+    var style = document.createElement("link");
+    style.rel = "stylesheet";
+    style.href = new URL("css/pwa.css", appRoot).href;
+    document.head.appendChild(style);
+
+    var pwa = document.createElement("script");
+    pwa.src = new URL("js/pwa.js", appRoot).href;
+    pwa.async = false;
+    document.head.appendChild(pwa);
+  })();
 })(window);
