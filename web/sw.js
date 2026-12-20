@@ -1,4 +1,4 @@
-/* AX6 offline app shell. Keep cache versions in sync with the precache manifest. */
+/* AX6 offline app shell. Bump CACHE_VERSION when changing the offline cache contract or asset set. */
 "use strict";
 
 const CACHE_PREFIX = "ax6-pwa-";
