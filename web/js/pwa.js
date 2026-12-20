@@ -40,17 +40,18 @@
   function startSession() {
     var now = Date.now();
     var state = readState();
-    if (!state.session || !state.session.id || now - state.session.lastSeen > IDLE_MS) {
+    state.sessions = Array.isArray(state.sessions) ? state.sessions : [];
+    state.uses = Array.isArray(state.uses) ? state.uses : [];
+    if (!state.session || !state.session.id || !state.session.lastSeen || now - state.session.lastSeen > IDLE_MS) {
       state.session = { id: makeId(), lastSeen: now };
-      state.sessions = Array.isArray(state.sessions) ? state.sessions : [];
       state.sessions.push({ id: state.session.id, at: now });
     } else {
       state.session.lastSeen = now;
     }
-    state.sessions = (state.sessions || []).filter(function (item) {
+    state.sessions = state.sessions.filter(function (item) {
       return item && item.at && now - item.at <= WINDOW_MS;
     });
-    state.uses = (state.uses || []).filter(function (item) {
+    state.uses = state.uses.filter(function (item) {
       return item && item.at && now - item.at <= WINDOW_MS;
     });
     saveState(state);
@@ -62,10 +63,10 @@
   function eligible() {
     var now = Date.now();
     var state = readState();
-    state.sessions = (state.sessions || []).filter(function (item) {
+    state.sessions = (Array.isArray(state.sessions) ? state.sessions : []).filter(function (item) {
       return item && item.at && now - item.at <= WINDOW_MS;
     });
-    state.uses = (state.uses || []).filter(function (item) {
+    state.uses = (Array.isArray(state.uses) ? state.uses : []).filter(function (item) {
       return item && item.at && now - item.at <= WINDOW_MS;
     });
     return state.sessions.length >= 3 && state.uses.length >= 5;
