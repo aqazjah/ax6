@@ -466,20 +466,26 @@
     var current = document.currentScript;
     if (!current || !current.src || !document.head) return;
     var appRoot = new URL("../", current.src);
-    var manifest = document.createElement("link");
-    manifest.rel = "manifest";
-    manifest.href = new URL("manifest.webmanifest", appRoot).href;
-    document.head.appendChild(manifest);
+    if (!document.querySelector('link[rel="manifest"]')) {
+      var manifest = document.createElement("link");
+      manifest.rel = "manifest";
+      manifest.href = new URL("manifest.webmanifest", appRoot).href;
+      document.head.appendChild(manifest);
+    }
 
-    var theme = document.createElement("meta");
-    theme.name = "theme-color";
-    theme.content = "#0b0f14";
-    document.head.appendChild(theme);
+    if (!document.querySelector('meta[name="theme-color"]')) {
+      var theme = document.createElement("meta");
+      theme.name = "theme-color";
+      theme.content = "#0b0f14";
+      document.head.appendChild(theme);
+    }
 
-    var appleIcon = document.createElement("link");
-    appleIcon.rel = "apple-touch-icon";
-    appleIcon.href = new URL("icons/ax6-192.png", appRoot).href;
-    document.head.appendChild(appleIcon);
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+      var appleIcon = document.createElement("link");
+      appleIcon.rel = "apple-touch-icon";
+      appleIcon.href = new URL("icons/ax6-192.png", appRoot).href;
+      document.head.appendChild(appleIcon);
+    }
 
     [
       ["apple-mobile-web-app-capable", "yes"],
@@ -487,10 +493,12 @@
       ["apple-mobile-web-app-title", "AX6"],
       ["apple-mobile-web-app-status-bar-style", "default"]
     ].forEach(function (item) {
-      var meta = document.createElement("meta");
-      meta.name = item[0];
-      meta.content = item[1];
-      document.head.appendChild(meta);
+      if (!document.querySelector('meta[name="' + item[0] + '"]')) {
+        var meta = document.createElement("meta");
+        meta.name = item[0];
+        meta.content = item[1];
+        document.head.appendChild(meta);
+      }
     });
 
     var style = document.createElement("link");
