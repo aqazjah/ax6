@@ -72,6 +72,7 @@ self.addEventListener("fetch", (event) => {
       }
       return fresh;
     }).catch(() => cached);
+    event.waitUntil(update.catch(() => {}));
     return cached || update;
   })());
 });
