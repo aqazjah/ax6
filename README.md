@@ -86,7 +86,7 @@ A lightweight PWA validation script and GitHub Actions workflow are being introd
 
 ## Privacy and dependencies
 
-The inspected tools primarily process user input in the browser. The repository does not show an AX6 application backend or account system. However, third-party resources such as Google Fonts are requested by the browser. Each new dependency must be reviewed for privacy, availability, licensing and offline implications.
+The inspected tools primarily process user input in the browser. The repository does not show an AX6 application backend or account system. The smart-install feature keeps only coarse session and tool-use counters in localStorage on the current device; these counters are used to decide when to show the install prompt and are not sent to AX6. However, third-party resources such as Google Fonts are requested by the browser. Each new dependency must be reviewed for privacy, availability, licensing and offline implications.
 
 ## Roadmap
 
