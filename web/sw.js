@@ -15,9 +15,10 @@ self.addEventListener("install", (event) => {
     const urls = Array.isArray(manifest.files) ? manifest.files : [];
     await Promise.all(urls.map(async (url) => {
       try {
-        const asset = await fetch(url, { cache: "reload" });
+        const assetUrl = new URL(url, self.registration.scope).href;
+        const asset = await fetch(assetUrl, { cache: "reload" });
         if (asset.ok && (asset.type === "basic" || asset.type === "default")) {
-          await cache.put(url, asset);
+          await cache.put(assetUrl, asset);
         }
       } catch (_) {
         // A single optional asset must not prevent the app shell from installing.
