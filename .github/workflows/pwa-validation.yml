@@ -33,5 +33,10 @@ jobs:
         run: |
           node --check web/js/pwa.js
           node --check web/sw.js
+          node --check web/js/i18n.js
+          node --check web/monitor-test/js/i18n.js
+          node --check web/monitor-test/js/lang.js
       - name: Validate PWA manifest and offline asset list
         run: node scripts/check-pwa.mjs
+      - name: Validate bilingual copy and page metadata
+        run: node scripts/check-copy.mjs
