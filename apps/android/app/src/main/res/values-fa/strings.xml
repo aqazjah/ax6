@@ -126,4 +126,15 @@
     <string name="json_description">قالب‌بندی، فشرده‌سازی و اعتبارسنجی JSON به‌صورت محلی.</string><string name="json_input_hint">JSON را اینجا وارد کنید...</string><string name="json_format">قالب‌بندی</string><string name="json_minify">فشرده‌سازی</string><string name="json_validate">اعتبارسنجی</string><string name="json_valid">JSON معتبر است (%1$s).</string><string name="json_formatted">JSON قالب‌بندی شد.</string><string name="json_minified_done">JSON فشرده شد.</string><string name="json_copy">کپی</string>
     <string name="encoding_description">کدگذاری و بازکدگذاری تبدیل‌های برگشت‌پذیر متن هستند، نه رمزنگاری.</string><string name="encoding_input">متن ورودی</string><string name="encoding_output">خروجی</string><string name="encoding_encode">کدگذاری</string><string name="encoding_decode">بازکدگذاری</string><string name="encoding_swap">جابه‌جایی</string><string name="encoding_copy">کپی خروجی</string><string name="encoding_url_safe">Base64 سازگار با URL</string><string name="encoding_uri_mode">حفظ نویسه‌های رزروشدهٔ URI</string><string name="encoding_space_plus">تبدیل فاصله به علامت +</string><string name="encoding_invalid">ورودی قابل بازکدگذاری نیست.</string>
     <string name="hash_description">تولید چکیده‌های یک‌طرفهٔ رایج از متن. هش، رمزنگاری نیست.</string><string name="hash_generate">تولید هش‌ها</string><string name="hash_copy">کپی</string><string name="hash_empty">برای تولید هش، متن وارد کنید.</string>
+    <string name="timer_description">زمان‌سنج شمارش معکوس و کرنومتر با ثبت دورها.</string>
+    <string name="timer_mode">زمان‌سنج</string><string name="stopwatch_mode">کرنومتر</string>
+    <string name="timer_minutes">دقیقه</string><string name="timer_seconds">ثانیه</string>
+    <string name="timer_start">شروع</string><string name="timer_pause">مکث</string><string name="timer_reset">بازنشانی</string><string name="timer_lap">دور</string>
+    <string name="timer_finished">زمان به پایان رسید.</string>
+    <string name="monitor_description">پیکسل‌ها، رنگ‌ها، گرادیان و وضوح نمایشگر را بررسی کنید. روشنایی را افزایش دهید و پنل را با دقت ببینید.</string>
+    <string name="monitor_previous">قبلی</string><string name="monitor_next">بعدی</string>
+    <string name="monitor_test_pattern">الگوی تست</string><string name="monitor_defective_pixels">پیکسل معیوب</string>
+    <string name="monitor_uniformity">یکنواختی</string><string name="monitor_color_distances">فاصلهٔ رنگ‌ها</string>
+    <string name="monitor_gradients">گرادیان</string><string name="monitor_sharpness">وضوح</string>
+    <string name="monitor_viewing_angle">زاویهٔ دید</string><string name="monitor_gamma">گاما</string><string name="monitor_response_time">زمان پاسخ‌گویی</string>
 </resources>

@@ -130,4 +130,15 @@ Per person: %3$s</string>
     <string name="encoding_description">Encoding and decoding are reversible text transformations, not encryption.</string><string name="encoding_input">Input text</string><string name="encoding_output">Output</string><string name="encoding_encode">Encode</string><string name="encoding_decode">Decode</string><string name="encoding_swap">Swap</string><string name="encoding_copy">Copy output</string>
     <string name="encoding_url_safe">URL-safe Base64</string><string name="encoding_uri_mode">Preserve URI reserved characters</string><string name="encoding_space_plus">Encode spaces as plus (+)</string><string name="encoding_invalid">Input could not be decoded.</string>
     <string name="hash_description">Generate common one-way digests from text. Hashing is not encryption.</string><string name="hash_generate">Generate hashes</string><string name="hash_copy">Copy</string><string name="hash_empty">Enter text to generate hashes.</string>
+    <string name="timer_description">Countdown timer and lap-recording stopwatch.</string>
+    <string name="timer_mode">Timer</string><string name="stopwatch_mode">Stopwatch</string>
+    <string name="timer_minutes">Minutes</string><string name="timer_seconds">Seconds</string>
+    <string name="timer_start">Start</string><string name="timer_pause">Pause</string><string name="timer_reset">Reset</string><string name="timer_lap">Lap</string>
+    <string name="timer_finished">Timer finished.</string>
+    <string name="monitor_description">Inspect display pixels, colors, gradients and sharpness. Increase brightness and inspect the panel carefully.</string>
+    <string name="monitor_previous">Previous</string><string name="monitor_next">Next</string>
+    <string name="monitor_test_pattern">Test Pattern</string><string name="monitor_defective_pixels">Defective Pixels</string>
+    <string name="monitor_uniformity">Uniformity</string><string name="monitor_color_distances">Color Distances</string>
+    <string name="monitor_gradients">Gradients</string><string name="monitor_sharpness">Sharpness</string>
+    <string name="monitor_viewing_angle">Viewing Angle</string><string name="monitor_gamma">Gamma</string><string name="monitor_response_time">Response Time</string>
 </resources>
