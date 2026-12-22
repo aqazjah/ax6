@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name">AX6</string>
     <string name="app_tagline">Free tools. No fuss.</string>
+    <string name="app_description">A practical collection of tools by AX6. Visit ax6.ir and aghazjah.ir for more.</string>
+    <string name="app_developer">Developer: آغازجه - صابر گوهردهی</string>
     <string name="hero_kicker">YOUR EVERYDAY TOOLKIT</string>
     <string name="hero_title">Small tools. Big help.</string>
     <string name="hero_subtitle">Useful utilities, gathered in one simple place.</string>
@@ -150,4 +152,12 @@ Per person: %3$s</string>
     <string name="image_resize">Resize</string><string name="image_save">Save image</string><string name="image_choose_first">Choose an image first.</string><string name="image_invalid_size">Enter valid dimensions (1–8192 px).</string><string name="image_saved">Resized image saved.</string><string name="image_load_failed">Could not open this image.</string>
     <string name="encoding_choose_file">Choose file to encode</string><string name="encoding_file_encoded">File encoded (%1$d bytes).</string>
     <string name="hash_choose_file">Choose file to hash</string><string name="hash_file_loaded">File loaded (%1$d bytes).</string>
+    <string name="search_open">Open search</string>
+    <string name="search_close">Close search</string>
+    <string name="language_system">Follow system</string>
+    <string name="language_english">English</string>
+    <string name="language_persian">فارسی</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
 </resources>

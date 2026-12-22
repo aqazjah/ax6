@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name">AX6</string>
     <string name="app_tagline">ابزارهای رایگان، ساده و کاربردی</string>
+    <string name="app_description">مجموعه‌ای از ابزارهای کاربردی AX6. برای اطلاعات بیشتر به ax6.ir و aghazjah.ir سر بزنید.</string>
+    <string name="app_developer">توسعه‌دهنده: آغازجه - صابر گوهردهی</string>
     <string name="hero_kicker">جعبه‌ابزار روزمرهٔ شما</string>
     <string name="hero_title">ابزارهای کوچک، کمک‌های بزرگ</string>
     <string name="hero_subtitle">ابزارهای کاربردی، یک‌جا و ساده.</string>
@@ -146,4 +148,12 @@
     <string name="image_resize">تغییر اندازه</string><string name="image_save">ذخیره تصویر</string><string name="image_choose_first">ابتدا یک تصویر انتخاب کنید.</string><string name="image_invalid_size">ابعاد معتبر بین ۱ تا ۸۱۹۲ پیکسل وارد کنید.</string><string name="image_saved">تصویر تغییر اندازه‌یافته ذخیره شد.</string><string name="image_load_failed">باز کردن تصویر ممکن نبود.</string>
     <string name="encoding_choose_file">انتخاب فایل برای کدگذاری</string><string name="encoding_file_encoded">فایل کدگذاری شد (%1$d بایت).</string>
     <string name="hash_choose_file">انتخاب فایل برای هش</string><string name="hash_file_loaded">فایل بارگذاری شد (%1$d بایت).</string>
+    <string name="search_open">باز کردن جست‌وجو</string>
+    <string name="search_close">بستن جست‌وجو</string>
+    <string name="language_system">زبان سیستم</string>
+    <string name="language_english">English</string>
+    <string name="language_persian">فارسی</string>
+    <string name="theme_system">پیروی از سیستم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
 </resources>
