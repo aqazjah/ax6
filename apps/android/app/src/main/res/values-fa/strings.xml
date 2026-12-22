@@ -66,4 +66,16 @@
     <string name="word_counter_paragraphs">پاراگراف</string>
     <string name="word_counter_reading_time">زمان تقریبی مطالعه: %1$d دقیقه</string>
 
+
+    <string name="password_generator_description">یک رمز قوی روی همین دستگاه بسازید. اطلاعاتی به سرور ارسال یا توسط AX6 ذخیره نمی‌شود.</string>
+    <string name="password_generator_length">طول رمز عبور</string>
+    <string name="password_generator_lowercase">حروف کوچک انگلیسی (a–z)</string>
+    <string name="password_generator_uppercase">حروف بزرگ انگلیسی (A–Z)</string>
+    <string name="password_generator_numbers">اعداد (0–9)</string>
+    <string name="password_generator_symbols">نمادها (!@#$…)</string>
+    <string name="password_generator_generate">ساخت رمز جدید</string>
+    <string name="password_generator_copy">کپی رمز عبور</string>
+    <string name="password_generator_copied">رمز عبور کپی شد</string>
+    <string name="password_generator_select_options">حداقل یک گروه نویسه را انتخاب کنید</string>
+
 </resources>

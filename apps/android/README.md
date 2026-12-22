@@ -27,8 +27,8 @@ GitHub Actions installs Gradle and the Android SDK, runs both tasks and uploads 
 ## Deliberate limitations
 - `ir.ax6.nativeapp.debug` is provisional and is not an approved production application ID.
 - No production signing, network permission, analytics, backend or third-party runtime dependency.
-- Tools not yet migrated continue to show a clear placeholder. Word Counter is fully native and offline; no HTML or JavaScript tool runtime is used.
-- The owner installed the initial native shell on a physical Android phone and confirmed installation and core navigation work. The refreshed visual design is awaiting a new APK/device pass; accessibility, gesture navigation, detailed RTL and device-specific system-bar acceptance are still pending.
+- Tools not yet migrated continue to show a clear placeholder. Word Counter and Password Generator are fully native and offline; no HTML or JavaScript tool runtime is used.
+- The owner installed and tested the Word Counter pilot on a physical Android phone. Password Generator physical-device acceptance is pending; accessibility, font scaling and device-matrix validation remain part of final regression.
 
 
 ## AX6 visual identity (native)
@@ -54,5 +54,5 @@ Keep the SVG as the visual source of truth. When the mark changes, update the na
 | Tool | Native status | Notes |
 |---|---|---|
 | Word Counter | Pilot implementation | Live metrics; Persian/English UI; pure metric unit tests |
-| Password Generator | Planned next | Secure random generation and configurable character sets |
+| Password Generator | Implemented in this phase | SecureRandom; configurable character sets; clipboard copy; physical-device validation pending |
 | Remaining catalogue | Not started | Migrate incrementally after the pilot review |
