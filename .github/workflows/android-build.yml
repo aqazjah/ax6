@@ -1,15 +1,6 @@
 name: Android debug build
 
 on:
-  push:
-    branches:
-      - "feat/android-*"
-    paths:
-      - "apps/android/**"
-      - "web/**"
-      - "scripts/check-pwa.mjs"
-      - "scripts/check-copy.mjs"
-      - ".github/workflows/android-build.yml"
   pull_request:
     branches:
       - main
