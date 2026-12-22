@@ -1,7 +1,23 @@
 plugins { id 'com.android.application' }
+def bazaarApplicationId = project.findProperty('AX6_BAZAAR_APPLICATION_ID') ?: 'ir.ax6.nativeapp.bazaar.debug'
+
 android {
     namespace 'ir.ax6.nativeapp'
     compileSdk 36
+    buildFeatures { buildConfig true }
+    flavorDimensions += 'distribution'
+    productFlavors {
+        full {
+            dimension 'distribution'
+            applicationId 'ir.ax6.nativeapp.full.debug'
+            buildConfigField 'boolean', 'BAZAAR_BUILD', 'false'
+        }
+        bazaar {
+            dimension 'distribution'
+            applicationId bazaarApplicationId
+            buildConfigField 'boolean', 'BAZAAR_BUILD', 'true'
+        }
+    }
     defaultConfig {
         applicationId 'ir.ax6.nativeapp.debug'
         minSdk 23

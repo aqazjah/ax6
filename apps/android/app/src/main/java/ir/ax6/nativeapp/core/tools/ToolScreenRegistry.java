@@ -31,6 +31,27 @@ public final class ToolScreenRegistry {
     }
 
     public static boolean isImplemented(String toolId) {
-        return "word-counter".equals(toolId) || "password-generator".equals(toolId);
+        return "word-counter".equals(toolId)
+                || "password-generator".equals(toolId)
+                || "monitor-test".equals(toolId)
+                || "qr-generator".equals(toolId)
+                || "unit-converter".equals(toolId)
+                || "color-picker".equals(toolId)
+                || "json-formatter".equals(toolId)
+                || "bmi-calculator".equals(toolId)
+                || "percentage-calculator".equals(toolId)
+                || "age-calculator".equals(toolId)
+                || "tip-calculator".equals(toolId)
+                || "base64".equals(toolId)
+                || "uuid-generator".equals(toolId)
+                || "case-converter".equals(toolId)
+                || "url-encoder".equals(toolId)
+                || "timestamp-converter".equals(toolId)
+                || "image-resizer".equals(toolId)
+                || "hash-generator".equals(toolId)
+                || "lorem-ipsum".equals(toolId)
+                || "contrast-checker".equals(toolId)
+                || "random-number".equals(toolId)
+                || "timer-stopwatch".equals(toolId);
     }
 }

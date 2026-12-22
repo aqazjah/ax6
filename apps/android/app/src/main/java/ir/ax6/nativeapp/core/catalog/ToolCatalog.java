@@ -37,6 +37,13 @@ public final class ToolCatalog {
     }
     private ToolCatalog() { }
     public static List<ToolDefinition> all() { return TOOLS; }
+    /** Distribution-aware catalogue. The Bazaar hold list is deliberately conservative pending written store clarification. */
+    public static List<ToolDefinition> visible(boolean bazaarBuild) {
+        if (!bazaarBuild) return TOOLS;
+        List<ToolDefinition> visible = new ArrayList<>();
+        for (ToolDefinition tool : TOOLS) if (!BazaarToolPolicy.isOnReviewHold(tool.id())) visible.add(tool);
+        return Collections.unmodifiableList(visible);
+    }
     /** Pure, locale-stable matcher so catalogue search behavior can be unit tested. */
     public static boolean matchesQuery(String id, String title, String category, String query) {
         if (query == null || query.trim().isEmpty()) return true;
@@ -47,9 +54,14 @@ public final class ToolCatalog {
     }
 
     public static List<ToolDefinition> search(Context context, String query) {
-        if (query == null || query.isEmpty()) return TOOLS;
+        return search(context, query, false);
+    }
+
+    public static List<ToolDefinition> search(Context context, String query, boolean bazaarBuild) {
+        List<ToolDefinition> source = visible(bazaarBuild);
+        if (query == null || query.isEmpty()) return source;
         List<ToolDefinition> found = new ArrayList<>();
-        for (ToolDefinition tool : TOOLS) {
+        for (ToolDefinition tool : source) {
             String title = context.getString(tool.titleResId()).toLowerCase(Locale.ROOT);
             String category = context.getString(tool.categoryResId()).toLowerCase(Locale.ROOT);
             if (matchesQuery(tool.id(), title, category, query)) found.add(tool);

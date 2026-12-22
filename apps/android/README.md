@@ -27,8 +27,8 @@ GitHub Actions installs Gradle and the Android SDK, runs both tasks and uploads 
 ## Deliberate limitations
 - `ir.ax6.nativeapp.debug` is provisional and is not an approved production application ID.
 - No production signing, network permission, analytics, backend or third-party runtime dependency.
-- Tools not yet migrated continue to show a clear placeholder. Word Counter and Password Generator are fully native and offline; no HTML or JavaScript tool runtime is used.
-- The owner installed and tested the Word Counter pilot on a physical Android phone. Password Generator physical-device acceptance is pending; accessibility, font scaling and device-matrix validation remain part of final regression.
+- Tools not yet migrated continue to show a clear placeholder. Word Counter is fully native and offline; no HTML or JavaScript tool runtime is used.
+- The owner installed the initial native shell on a physical Android phone and confirmed installation and core navigation work. The refreshed visual design is awaiting a new APK/device pass; accessibility, gesture navigation, detailed RTL and device-specific system-bar acceptance are still pending.
 
 
 ## AX6 visual identity (native)
@@ -54,25 +54,34 @@ Keep the SVG as the visual source of truth. When the mark changes, update the na
 | Tool | Native status | Notes |
 |---|---|---|
 | Word Counter | Pilot implementation | Live metrics; Persian/English UI; pure metric unit tests |
-| Password Generator | Implemented in this phase | SecureRandom; configurable character sets; clipboard copy; physical-device validation pending |
-| BMI Calculator | Implemented in PR #12 | Local calculation and validation |
-| Percentage Calculator | Implemented in PR #12 | Local calculation and validation |
-| Age Calculator | Implemented in PR #12 | Native date picker and calendar arithmetic |
-| Tip Calculator | Implemented in PR #12 | Bill/tip/split calculation |
-| UUID Generator | Implemented in PR #12 | Local UUID v4 and copy |
-| Lorem Ipsum | Implemented in PR #12 | 1–8 paragraphs and copy |
-| Case Converter | Implemented in PR #12 | Upper/lower/title/sentence case |
-| Random Number | Implemented in PR #12 | Inclusive integer range |
-| Unit Converter | Implemented in PR #13 | 8 categories; metric/imperial and binary units |
-| Timestamp Converter | Implemented in PR #13 | Unix seconds/milliseconds, local and ISO formats |
-| Color Picker | Implemented in PR #13 | HEX/RGB/HSL, sliders, preview and copy |
-| Contrast Checker | Implemented in PR #13 | WCAG AA/AAA ratios and preview |
-| JSON Formatter | Implemented in PR #14 | Format, minify and validate JSON |
-| Base64 | Implemented in PR #14 | UTF-8 and URL-safe encode/decode; file import |
-| URL Encoder | Implemented in PR #14 | URI/component encode and decode |
-| Hash Generator | Implemented in PR #14 | MD5/SHA digests; text and file input |
-| Timer & Stopwatch | Implemented in PR #15 | Countdown, pause/resume, stopwatch and laps |
-| Monitor Test | Implemented in PR #15 | Nine native display/pixel/color/gradient patterns |
-| QR Generator | Implemented in PR #16 | Local QR generation, error correction and PNG export |
-| Image Resizer | Implemented in PR #16 | Document picker, aspect ratio, JPEG/PNG/WebP export |
-| Remaining catalogue | None in the 22-tool catalogue | Full regression and device acceptance remain |
+| Password Generator | Implemented in PR #11 | SecureRandom; configurable character sets; clipboard copy; physical-device validation pending |
+| BMI Calculator | Implemented in calculator tranche | Local calculation and validation; automated tests |
+| Percentage Calculator | Implemented in calculator tranche | Local calculation and validation; automated tests |
+| Age Calculator | Implemented in calculator tranche | Native date picker and calendar-based age calculation; automated tests |
+| Tip Calculator | Implemented in calculator tranche | Bill/tip/split calculation; automated tests |
+| UUID Generator | Implemented in current utility tranche | Local UUID v4 generation; copy support |
+| Lorem Ipsum | Implemented in current utility tranche | 1–8 generated paragraphs; copy support |
+| Case Converter | Implemented in current utility tranche | Upper/lower/title/sentence case; Persian text preserved |
+| Random Number | Implemented in current utility tranche | Inclusive integer range; local generation |
+| Unit Converter | Implemented in platform utilities tranche | 8 categories; 70+ unit pairs; temperature formulas; tests |
+| Timestamp Converter | Implemented in platform utilities tranche | Unix seconds/milliseconds, local and ISO formats |
+| Color Picker | Implemented in platform utilities tranche | HEX/RGB/HSL, palette and copy |
+| Contrast Checker | Implemented in platform utilities tranche | WCAG AA/AAA ratios and sample preview |
+| JSON Formatter | Implemented in text-encoding tranche | Format, minify, validate; indentation options |
+| Base64 | Implemented in text-encoding tranche | UTF-8 and URL-safe encode/decode; no content encryption |
+| URL Encoder | Implemented in text-encoding tranche | URI/component encoding and decoding |
+| Hash Generator | Implemented in text-encoding tranche | MD5, SHA-1, SHA-256, SHA-384, SHA-512; one-way digests |
+| Timer & Stopwatch | Implemented in native runtime tranche | Countdown, pause/resume, stopwatch and laps |
+| Monitor Test | Implemented in native runtime tranche | Nine screen/pixel/color/gradient test patterns |
+| QR Generator | Implemented in image workflow tranche | Local QR generation with error correction and PNG export |
+| Image Resizer | Implemented in image workflow tranche | Native image picker, aspect ratio, JPEG/PNG/WebP export |
+| Remaining catalogue | None in the 22-tool catalogue | File-import parity for Base64/Hash and full regression remain |
+
+
+## Distribution builds
+
+Two Android product flavors are built from the same native source:
+- `fullDebug`: all 22 catalogue tools.
+- `bazaarDebug`: currently holds four adjacent-to-cryptography tools from the Bazaar catalogue (Password Generator, Base64, URL Encoder and Hash Generator) while Bazaar's interpretation of the previous rejection is clarified. These are not content-encryption implementations: Base64/URL are encodings, Hash is one-way, and Password Generator only creates random strings. The temporary hold is a conservative distribution decision, not a claim that these features encrypt content.
+
+Both package IDs are development placeholders. The Bazaar flavor reads `AX6_BAZAAR_APPLICATION_ID` from Gradle properties; before any update release, this must be set to the exact application ID of the previous Flutter app so existing users can update. No release signing or store submission is configured.
