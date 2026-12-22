@@ -2,7 +2,7 @@ name: Android Native CI
 
 on:
   pull_request:
-    branches: [main, feat/android-native-foundation]
+    branches: [main, feat/android-native-foundation, 'fix/android-*']
     paths:
       - 'apps/android/**'
       - '.github/workflows/android-native.yml'
