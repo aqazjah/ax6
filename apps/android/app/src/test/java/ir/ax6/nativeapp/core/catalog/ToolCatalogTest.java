@@ -2,6 +2,7 @@ package ir.ax6.nativeapp.core.catalog;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 import java.util.HashSet;
 import java.util.Set;
@@ -16,5 +17,23 @@ public class ToolCatalogTest {
             assertFalse("Duplicate tool id: " + tool.id(), ids.contains(tool.id()));
             ids.add(tool.id());
         }
+    }
+    @Test public void searchesByToolTitle() {
+        assertTrue(ToolCatalog.matchesQuery("password-generator", "Password Generator", "Security", "password"));
+    }
+    @Test public void searchesByCategory() {
+        assertTrue(ToolCatalog.matchesQuery("bmi-calculator", "BMI Calculator", "Calculators", "calculator"));
+    }
+    @Test public void searchesByStableId() {
+        assertTrue(ToolCatalog.matchesQuery("word-counter", "Word Counter", "Text", "word-counter"));
+    }
+    @Test public void searchIsCaseInsensitiveWithRootLocaleRules() {
+        assertTrue(ToolCatalog.matchesQuery("uuid-generator", "UUID Generator", "Development", "UUID"));
+    }
+    @Test public void noMatchReturnsFalse() {
+        assertFalse(ToolCatalog.matchesQuery("word-counter", "Word Counter", "Text", "not-a-tool"));
+    }
+    @Test public void blankQueryMatchesEverything() {
+        assertTrue(ToolCatalog.matchesQuery("word-counter", "Word Counter", "Text", "  "));
     }
 }
