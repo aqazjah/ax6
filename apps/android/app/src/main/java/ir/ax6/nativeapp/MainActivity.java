@@ -17,6 +17,7 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Gravity;
+import android.widget.FrameLayout;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -429,12 +430,25 @@ public class MainActivity extends AppCompatActivity {
         item.setText(glyph + "\n" + getString(id == R.id.nav_home ? R.string.nav_home : id == R.id.nav_tools ? R.string.nav_tools : R.string.nav_settings));
         item.setTextColor(color(active ? R.color.primary : R.color.text_secondary));
         item.setTypeface(Typeface.DEFAULT, active ? Typeface.BOLD : Typeface.NORMAL);
-        item.setBackground(active ? rounded(color(R.color.accent_soft), dp(40)) : rounded(Color.TRANSPARENT, dp(40)));
-        if (active && animate) {
-            item.animate().cancel(); item.setScaleX(.90f); item.setScaleY(.90f);
-            item.animate().scaleX(1.06f).scaleY(1.06f).setDuration(180).setInterpolator(new OvershootInterpolator(2.1f))
-                    .withEndAction(() -> item.animate().scaleX(1f).scaleY(1f).setDuration(100).start()).start();
-        } else if (!active) { item.setScaleX(1f); item.setScaleY(1f); }
+        item.setBackground(rounded(Color.TRANSPARENT, dp(40)));
+        if (active) {
+            View indicator = findViewById(R.id.nav_indicator);
+            View navItems = findViewById(R.id.nav_items);
+            item.post(() -> {
+                int targetWidth = Math.max(dp(36), item.getWidth() - dp(8));
+                FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) indicator.getLayoutParams();
+                if (lp.width != targetWidth) { lp.width = targetWidth; indicator.setLayoutParams(lp); }
+                float targetX = navItems.getLeft() + item.getLeft() + dp(4);
+                indicator.animate().cancel();
+                if (animate) {
+                    indicator.animate().translationX(targetX).setDuration(300)
+                            .setInterpolator(new OvershootInterpolator(1.35f)).start();
+                    item.setScaleX(.94f); item.setScaleY(.94f);
+                    item.animate().scaleX(1f).scaleY(1f).setDuration(260)
+                            .setInterpolator(new OvershootInterpolator(2f)).start();
+                } else indicator.setTranslationX(targetX);
+            });
+        } else { item.setScaleX(1f); item.setScaleY(1f); }
         item.setContentDescription(item.getText().toString().replace("\n", " "));
     }
 }
