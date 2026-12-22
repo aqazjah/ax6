@@ -66,4 +66,16 @@
     <string name="word_counter_paragraphs">Paragraphs</string>
     <string name="word_counter_reading_time">Estimated reading time: %1$d min</string>
 
+
+    <string name="password_generator_description">Create a strong password on this device. Nothing is uploaded or stored by AX6.</string>
+    <string name="password_generator_length">Password length</string>
+    <string name="password_generator_lowercase">Lowercase letters (a–z)</string>
+    <string name="password_generator_uppercase">Uppercase letters (A–Z)</string>
+    <string name="password_generator_numbers">Numbers (0–9)</string>
+    <string name="password_generator_symbols">Symbols (!@#$…)</string>
+    <string name="password_generator_generate">Generate new password</string>
+    <string name="password_generator_copy">Copy password</string>
+    <string name="password_generator_copied">Password copied</string>
+    <string name="password_generator_select_options">Select at least one character set</string>
+
 </resources>
