@@ -1,0 +1,71 @@
+name: Android debug build
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "apps/android/**"
+      - "web/**"
+      - "scripts/check-pwa.mjs"
+      - "scripts/check-copy.mjs"
+      - ".github/workflows/android-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-debug-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug:
+    name: Build AX6 debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor dependencies
+        working-directory: apps/android
+        run: npm install --no-audit --no-fund
+
+      - name: Validate shared web application
+        working-directory: apps/android
+        run: npm run check:web
+
+      - name: Generate Android platform project
+        working-directory: apps/android
+        run: npx cap add android
+
+      - name: Sync shared web assets
+        working-directory: apps/android
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: apps/android/android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ax6-android-debug
+          path: apps/android/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
