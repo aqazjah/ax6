@@ -1,2 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><color name="primary">#2457A7</color><color name="surface">#FFFDF9</color></resources>
+<resources>
+    <color name="primary">#3157D5</color>
+    <color name="primary_dark">#233FA8</color>
+    <color name="surface">#F5F7FC</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="text_primary">#17213B</color>
+    <color name="text_secondary">#69748D</color>
+    <color name="outline">#E5E9F2</color>
+    <color name="accent_soft">#E9EEFF</color>
+    <color name="hero_start">#243FAD</color>
+    <color name="hero_end">#5579EA</color>
+    <color name="nav_surface">#FFFFFF</color>
+</resources>
