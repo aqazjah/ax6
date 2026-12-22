@@ -78,4 +78,44 @@
     <string name="password_generator_copied">رمز عبور کپی شد</string>
     <string name="password_generator_select_options">حداقل یک گروه نویسه را انتخاب کنید</string>
 
+    <string name="calculator_description">محاسبات به‌صورت محلی روی همین دستگاه انجام می‌شوند.</string>
+    <string name="calculator_height_cm">قد (سانتی‌متر)</string>
+    <string name="calculator_weight_kg">وزن (کیلوگرم)</string>
+    <string name="calculator_percentage">درصد (%)</string>
+    <string name="calculator_value">مقدار</string>
+    <string name="calculator_bill_amount">مبلغ صورت‌حساب</string>
+    <string name="calculator_tip_percent">درصد انعام</string>
+    <string name="calculator_people">تعداد افراد</string>
+    <string name="calculator_calculate">محاسبه</string>
+    <string name="calculator_result">نتیجه</string>
+    <string name="calculator_invalid_input">لطفاً مقادیر معتبر وارد کنید.</string>
+    <string name="calculator_bmi_value">شاخص توده بدنی: %1$s</string>
+    <string name="calculator_bmi_underweight">کمبود وزن</string>
+    <string name="calculator_bmi_normal">محدودهٔ طبیعی</string>
+    <string name="calculator_bmi_overweight">اضافه‌وزن</string>
+    <string name="calculator_bmi_obese">محدودهٔ چاقی</string>
+    <string name="calculator_percentage_result">%1$s درصدِ %2$s = %3$s</string>
+    <string name="calculator_tip_result">انعام: %1$s
+مجموع: %2$s
+سهم هر نفر: %3$s</string>
+    <string name="calculator_select_birth_date">انتخاب تاریخ تولد</string>
+    <string name="calculator_birth_date">تاریخ تولد: %1$s</string>
+    <string name="calculator_age_result">%1$d سال، %2$d ماه و %3$d روز</string>
+    <string name="calculator_age_future">تاریخ تولد نمی‌تواند در آینده باشد.</string>
+
+    <string name="text_utility_description">این ابزار به‌صورت محلی روی دستگاه شما اجرا می‌شود.</string>
+    <string name="text_utility_generate">تولید</string>
+    <string name="text_utility_copy">کپی</string>
+    <string name="text_utility_copied">در کلیپ‌بورد کپی شد</string>
+    <string name="text_utility_output">خروجی</string>
+    <string name="uuid_generate">تولید UUID</string>
+    <string name="lorem_paragraphs">تعداد پاراگراف‌ها</string>
+    <string name="case_input_hint">متن را برای تبدیل وارد کنید...</string>
+    <string name="case_uppercase">حروف بزرگ</string>
+    <string name="case_lowercase">حروف کوچک</string>
+    <string name="case_title">حروف آغازین بزرگ</string>
+    <string name="case_sentence">حالت جمله</string>
+    <string name="random_minimum">حداقل</string>
+    <string name="random_maximum">حداکثر</string>
+    <string name="random_invalid_range">حداقل نباید از حداکثر بیشتر باشد.</string>
 </resources>

@@ -78,4 +78,44 @@
     <string name="password_generator_copied">Password copied</string>
     <string name="password_generator_select_options">Select at least one character set</string>
 
+    <string name="calculator_description">Calculations run locally on this device.</string>
+    <string name="calculator_height_cm">Height (cm)</string>
+    <string name="calculator_weight_kg">Weight (kg)</string>
+    <string name="calculator_percentage">Percentage (%)</string>
+    <string name="calculator_value">Value</string>
+    <string name="calculator_bill_amount">Bill amount</string>
+    <string name="calculator_tip_percent">Tip (%)</string>
+    <string name="calculator_people">Number of people</string>
+    <string name="calculator_calculate">Calculate</string>
+    <string name="calculator_result">Result</string>
+    <string name="calculator_invalid_input">Please enter valid values.</string>
+    <string name="calculator_bmi_value">BMI: %1$s</string>
+    <string name="calculator_bmi_underweight">Underweight</string>
+    <string name="calculator_bmi_normal">Normal range</string>
+    <string name="calculator_bmi_overweight">Overweight</string>
+    <string name="calculator_bmi_obese">Obesity range</string>
+    <string name="calculator_percentage_result">%1$s%% of %2$s = %3$s</string>
+    <string name="calculator_tip_result">Tip: %1$s
+Total: %2$s
+Per person: %3$s</string>
+    <string name="calculator_select_birth_date">Select date of birth</string>
+    <string name="calculator_birth_date">Date of birth: %1$s</string>
+    <string name="calculator_age_result">%1$d years, %2$d months, %3$d days</string>
+    <string name="calculator_age_future">Date of birth cannot be in the future.</string>
+
+    <string name="text_utility_description">This tool runs locally on your device.</string>
+    <string name="text_utility_generate">Generate</string>
+    <string name="text_utility_copy">Copy</string>
+    <string name="text_utility_copied">Copied to clipboard</string>
+    <string name="text_utility_output">Output</string>
+    <string name="uuid_generate">Generate UUID</string>
+    <string name="lorem_paragraphs">Number of paragraphs</string>
+    <string name="case_input_hint">Enter text to convert...</string>
+    <string name="case_uppercase">UPPERCASE</string>
+    <string name="case_lowercase">lowercase</string>
+    <string name="case_title">Title Case</string>
+    <string name="case_sentence">Sentence case</string>
+    <string name="random_minimum">Minimum</string>
+    <string name="random_maximum">Maximum</string>
+    <string name="random_invalid_range">Minimum must not exceed maximum.</string>
 </resources>

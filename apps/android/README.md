@@ -55,4 +55,12 @@ Keep the SVG as the visual source of truth. When the mark changes, update the na
 |---|---|---|
 | Word Counter | Pilot implementation | Live metrics; Persian/English UI; pure metric unit tests |
 | Password Generator | Implemented in this phase | SecureRandom; configurable character sets; clipboard copy; physical-device validation pending |
-| Remaining catalogue | Not started | Migrate incrementally after the pilot review |
+| BMI Calculator | Implemented in PR #12 | Local calculation and validation |
+| Percentage Calculator | Implemented in PR #12 | Local calculation and validation |
+| Age Calculator | Implemented in PR #12 | Native date picker and calendar arithmetic |
+| Tip Calculator | Implemented in PR #12 | Bill/tip/split calculation |
+| UUID Generator | Implemented in PR #12 | Local UUID v4 and copy |
+| Lorem Ipsum | Implemented in PR #12 | 1–8 paragraphs and copy |
+| Case Converter | Implemented in PR #12 | Upper/lower/title/sentence case |
+| Random Number | Implemented in PR #12 | Inclusive integer range |
+| Remaining catalogue | Continue in stacked PRs | Native migration in progress |
