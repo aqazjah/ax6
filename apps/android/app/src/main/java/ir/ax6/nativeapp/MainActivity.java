@@ -18,6 +18,8 @@ import android.widget.TextView;
 
 import ir.ax6.nativeapp.core.catalog.ToolCatalog;
 import ir.ax6.nativeapp.core.catalog.ToolDefinition;
+import ir.ax6.nativeapp.core.tools.ToolScreen;
+import ir.ax6.nativeapp.core.tools.ToolScreenRegistry;
 
 import java.util.List;
 import java.util.Locale;
@@ -199,18 +201,29 @@ public class MainActivity extends Activity {
             card.setContentDescription(getString(R.string.open_tool_format, getString(tool.titleResId())));
             card.setFocusable(true);
             card.setClickable(true);
-            card.setOnClickListener(v -> {
-                content.removeAllViews();
-                sectionTitle(getString(tool.titleResId()));
-                TextView message = text(getString(R.string.tool_coming_soon), 14, color(R.color.text_secondary), false);
-                message.setPadding(0, dp(8), 0, dp(20));
-                content.addView(message);
-                action(getString(R.string.back_to_tools), ignored -> showTools(""));
-            });
+            card.setOnClickListener(v -> openTool(tool));
             LinearLayout.LayoutParams lp = params();
             lp.bottomMargin = dp(9);
             content.addView(card, lp);
         }
+    }
+
+    private void openTool(ToolDefinition tool) {
+        tab = "tools";
+        search.setVisibility(View.GONE);
+        content.removeAllViews();
+        sectionTitle(getString(tool.titleResId()));
+        ToolScreen screen = ToolScreenRegistry.create(tool.id());
+        if (screen == null) {
+            TextView message = text(getString(R.string.tool_coming_soon), 14,
+                    color(R.color.text_secondary), false);
+            message.setPadding(0, dp(8), 0, dp(20));
+            content.addView(message, params());
+        } else {
+            content.addView(screen.createContent(this), params());
+        }
+        action(getString(R.string.back_to_tools), ignored -> showTools(""));
+        updateNavigation();
     }
 
     private String iconFor(ToolDefinition tool) {

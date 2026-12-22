@@ -21,12 +21,13 @@ GitHub Actions installs Gradle and the Android SDK, runs both tasks and uploads 
 - Home, searchable 22-tool catalogue and settings placeholders.
 - Persian/English Android resources; layout direction follows Android locale.
 - Light/dark resource themes follow system appearance.
-- Shared tool screen contract and catalogue unit tests.
+- Shared tool screen contract, stable-ID native tool registry and catalogue unit tests.
+- First implemented tool: offline Word Counter with live word, character, non-whitespace character, paragraph and estimated reading-time metrics.
 
 ## Deliberate limitations
 - `ir.ax6.nativeapp.debug` is provisional and is not an approved production application ID.
 - No production signing, network permission, analytics, backend or third-party runtime dependency.
-- Tool cards currently show a placeholder. No HTML or JavaScript tool runtime is used.
+- Tools not yet migrated continue to show a clear placeholder. Word Counter is fully native and offline; no HTML or JavaScript tool runtime is used.
 - The owner installed the initial native shell on a physical Android phone and confirmed installation and core navigation work. The refreshed visual design is awaiting a new APK/device pass; accessibility, gesture navigation, detailed RTL and device-specific system-bar acceptance are still pending.
 
 
@@ -46,3 +47,12 @@ The source mark is `brand/ax6-mark.svg` (a compact A/X/6 monogram). Android-nati
 - Monochrome notification/status-bar glyph: `app/src/main/res/drawable/ic_stat_ax6.xml`
 
 Keep the SVG as the visual source of truth. When the mark changes, update the native vector variants in the same PR. No bitmap density set or third-party icon dependency is required.
+
+
+## Tool migration status
+
+| Tool | Native status | Notes |
+|---|---|---|
+| Word Counter | Pilot implementation | Live metrics; Persian/English UI; pure metric unit tests |
+| Password Generator | Planned next | Secure random generation and configurable character sets |
+| Remaining catalogue | Not started | Migrate incrementally after the pilot review |

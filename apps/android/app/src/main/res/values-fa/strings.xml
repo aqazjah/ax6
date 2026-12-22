@@ -55,4 +55,15 @@
     <string name="tool_contrast_checker">بررسی کنتراست</string>
     <string name="tool_random_number">عدد تصادفی</string>
     <string name="tool_timer_stopwatch">زمان‌سنج و کرنومتر</string>
+
+
+    <string name="word_counter_description">متن را در کادر زیر بنویسید یا جای‌گذاری کنید. شمارش فوراً و فقط روی دستگاه انجام می‌شود.</string>
+    <string name="word_counter_input_hint">نوشتن یا جای‌گذاری متن...</string>
+    <string name="word_counter_stats">آمار متن</string>
+    <string name="word_counter_words">کلمه</string>
+    <string name="word_counter_characters">نویسه</string>
+    <string name="word_counter_no_spaces">بدون فاصله</string>
+    <string name="word_counter_paragraphs">پاراگراف</string>
+    <string name="word_counter_reading_time">زمان تقریبی مطالعه: %1$d دقیقه</string>
+
 </resources>
