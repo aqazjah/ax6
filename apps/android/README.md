@@ -67,4 +67,8 @@ Keep the SVG as the visual source of truth. When the mark changes, update the na
 | Timestamp Converter | Implemented in PR #13 | Unix seconds/milliseconds, local and ISO formats |
 | Color Picker | Implemented in PR #13 | HEX/RGB/HSL, sliders, preview and copy |
 | Contrast Checker | Implemented in PR #13 | WCAG AA/AAA ratios and preview |
-| Remaining catalogue | Continue in stacked PRs | QR, image and other tools in later PRs |
+| JSON Formatter | Implemented in PR #14 | Format, minify and validate JSON |
+| Base64 | Implemented in PR #14 | UTF-8 and URL-safe encode/decode; file import |
+| URL Encoder | Implemented in PR #14 | URI/component encode and decode |
+| Hash Generator | Implemented in PR #14 | MD5/SHA digests; text and file input |
+| Remaining catalogue | Continue in stacked PRs | QR, image and final runtime work in later PRs |
