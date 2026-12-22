@@ -4,7 +4,7 @@ This directory contains the Android wrapper project configuration. The canonical
 
 ## Current approach
 
-The first implementation uses **Capacitor 9** as an Android proof of concept.
+The first implementation uses **Capacitor 8** as an Android proof of concept.
 
 Why Capacitor for this tranche:
 - The existing PWA has a manifest, service worker and 148-entry same-origin precache list, but Android install/offline behavior has not yet been verified on a physical device.
@@ -16,10 +16,10 @@ This is a provisional technical choice for the Android lane, not a public-releas
 
 ## Requirements
 
-- Node.js 24 or newer.
-- Java 21 for the Android Gradle build.
-- Android SDK Platform 37 (the Capacitor 9 template baseline).
-- Android minimum SDK: 26 (Android 8.0), as defined by Capacitor 9.
+- Node.js 22 or newer.
+- Java 17 or newer for the Android Gradle build.
+- Android SDK Platform 36 (the Capacitor 8 template baseline).
+- Android minimum SDK: 24 (Android 7.0), as defined by Capacitor 8.
 
 ## Local setup
 
@@ -38,7 +38,7 @@ The generated native project is created at `apps/android/android/`. It is genera
 ## CI
 
 The `Android debug build` workflow:
-1. Installs the pinned Capacitor 9.2.0 packages.
+1. Installs the pinned Capacitor 8.2.0 packages.
 2. Re-runs the existing PWA and bilingual-copy validation against the shared web source.
 3. Generates the Android platform project.
 4. Builds a debug APK and uploads it as a short-lived Actions artifact.
