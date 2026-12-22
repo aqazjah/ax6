@@ -11,16 +11,16 @@ public class WordCounterMetricsTest {
     }
 
     @Test public void countsWhitespaceSeparatedWords() {
-        assertEquals(4, WordCounterMetrics.countWords("one  two\\nthree\\tfour"));
+        assertEquals(4, WordCounterMetrics.countWords("one  two\nthree\tfour"));
     }
 
     @Test public void countsCharactersAndWhitespaceSeparately() {
-        assertEquals(7, WordCounterMetrics.countCharacters("a b\\ncd"));
-        assertEquals(4, WordCounterMetrics.countCharactersWithoutWhitespace("a b\\ncd"));
+        assertEquals(6, WordCounterMetrics.countCharacters("a b\ncd"));
+        assertEquals(4, WordCounterMetrics.countCharactersWithoutWhitespace("a b\ncd"));
     }
 
     @Test public void countsParagraphsSeparatedByBlankLines() {
-        assertEquals(2, WordCounterMetrics.countParagraphs("first paragraph\\n\\nsecond paragraph"));
+        assertEquals(2, WordCounterMetrics.countParagraphs("first paragraph\n\nsecond paragraph"));
     }
 
     @Test public void estimatesReadingTimeAtTwoHundredWordsPerMinute() {
