@@ -139,7 +139,7 @@ public class MainActivity extends AppCompatActivity {
         View close = findViewById(R.id.search_close);
         brand.animate().alpha(0f).scaleX(.92f).setDuration(120).withEndAction(() -> brand.setVisibility(View.GONE)).start();
         toggle.setVisibility(View.GONE);
-        if (searchExpanded) collapseSearch();
+        search.setVisibility(View.VISIBLE);
         close.setVisibility(View.VISIBLE);
         search.setAlpha(0f); search.setScaleX(.96f);
         search.animate().alpha(1f).scaleX(1f).setDuration(220).setInterpolator(new OvershootInterpolator(1.2f)).start();
@@ -153,7 +153,7 @@ public class MainActivity extends AppCompatActivity {
         searchExpanded = false;
         ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(search.getWindowToken(), 0);
         search.setText("");
-        if (searchExpanded) collapseSearch();
+        search.setVisibility(View.GONE);
         findViewById(R.id.search_close).setVisibility(View.GONE);
         View brand = findViewById(R.id.header_brand);
         View toggle = findViewById(R.id.search_toggle);
