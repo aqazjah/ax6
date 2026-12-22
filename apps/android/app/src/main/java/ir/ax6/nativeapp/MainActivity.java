@@ -193,7 +193,7 @@ public class MainActivity extends AppCompatActivity {
                 .setSingleChoiceItems(labels, selected, (dialog, which) -> {
                     String next = which == 1 ? "light" : which == 2 ? "dark" : "system";
                     getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(PREF_THEME, next).apply();
-                    dialog.dismiss(); applySavedTheme(); recreate();
+                    dialog.dismiss(); applySavedTheme();
                 }).setNegativeButton(android.R.string.cancel, null).show();
     }
 
