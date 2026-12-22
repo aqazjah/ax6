@@ -1,6 +1,7 @@
 package ir.ax6.nativeapp;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -28,6 +29,7 @@ public class MainActivity extends Activity {
     private LinearLayout content;
     private EditText search;
     private String tab = "home";
+    private ToolScreen currentToolScreen;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -48,6 +50,11 @@ public class MainActivity extends Activity {
             @Override public void afterTextChanged(Editable e) { }
         });
         showHome();
+    }
+
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (currentToolScreen != null) currentToolScreen.onActivityResult(requestCode, resultCode, data);
     }
 
     private void configureSystemBars() {
@@ -99,6 +106,7 @@ public class MainActivity extends Activity {
     }
 
     private void showHome() {
+        currentToolScreen = null;
         tab = "home";
         search.setVisibility(View.VISIBLE);
         content.removeAllViews();
@@ -132,6 +140,7 @@ public class MainActivity extends Activity {
     }
 
     private void showTools(String query) {
+        currentToolScreen = null;
         tab = "tools";
         search.setVisibility(View.VISIBLE);
         content.removeAllViews();
@@ -151,6 +160,7 @@ public class MainActivity extends Activity {
     }
 
     private void showSettings() {
+        currentToolScreen = null;
         tab = "settings";
         search.setVisibility(View.GONE);
         content.removeAllViews();
@@ -214,6 +224,7 @@ public class MainActivity extends Activity {
         content.removeAllViews();
         sectionTitle(getString(tool.titleResId()));
         ToolScreen screen = ToolScreenRegistry.create(tool.id());
+        currentToolScreen = screen;
         if (screen == null) {
             TextView message = text(getString(R.string.tool_coming_soon), 14,
                     color(R.color.text_secondary), false);

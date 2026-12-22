@@ -137,4 +137,13 @@
     <string name="monitor_uniformity">یکنواختی</string><string name="monitor_color_distances">فاصلهٔ رنگ‌ها</string>
     <string name="monitor_gradients">گرادیان</string><string name="monitor_sharpness">وضوح</string>
     <string name="monitor_viewing_angle">زاویهٔ دید</string><string name="monitor_gamma">گاما</string><string name="monitor_response_time">زمان پاسخ‌گویی</string>
+    <string name="qr_description">از متن یا نشانی وب کد QR بسازید. همه‌چیز روی دستگاه می‌ماند.</string>
+    <string name="qr_input">متن یا نشانی اینترنتی</string><string name="qr_error_correction">تصحیح خطا</string><string name="qr_module_size">اندازهٔ ماژول</string>
+    <string name="qr_generate">تولید QR</string><string name="qr_save">ذخیره PNG</string><string name="qr_saved">تصویر QR ذخیره شد.</string><string name="qr_invalid">ابتدا متن یا نشانی وارد کنید.</string><string name="qr_too_long">محتوا برای کد QR بیش از حد طولانی است.</string>
+    <string name="image_description">اندازهٔ تصویر را تغییر دهید و با فرمت JPEG، PNG یا WebP ذخیره کنید.</string>
+    <string name="image_choose">انتخاب تصویر</string><string name="image_width">عرض (پیکسل)</string><string name="image_height">ارتفاع (پیکسل)</string>
+    <string name="image_keep_ratio">حفظ نسبت تصویر</string><string name="image_format">فرمت خروجی</string><string name="image_quality">کیفیت</string>
+    <string name="image_resize">تغییر اندازه</string><string name="image_save">ذخیره تصویر</string><string name="image_choose_first">ابتدا یک تصویر انتخاب کنید.</string><string name="image_invalid_size">ابعاد معتبر بین ۱ تا ۸۱۹۲ پیکسل وارد کنید.</string><string name="image_saved">تصویر تغییر اندازه‌یافته ذخیره شد.</string><string name="image_load_failed">باز کردن تصویر ممکن نبود.</string>
+    <string name="encoding_choose_file">انتخاب فایل برای کدگذاری</string><string name="encoding_file_encoded">فایل کدگذاری شد (%1$d بایت).</string>
+    <string name="hash_choose_file">انتخاب فایل برای هش</string><string name="hash_file_loaded">فایل بارگذاری شد (%1$d بایت).</string>
 </resources>

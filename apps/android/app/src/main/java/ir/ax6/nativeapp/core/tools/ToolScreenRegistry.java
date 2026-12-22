@@ -25,6 +25,8 @@ public final class ToolScreenRegistry {
         if ("hash-generator".equals(toolId)) return new HashGeneratorScreen();
         if ("timer-stopwatch".equals(toolId)) return new TimerStopwatchScreen();
         if ("monitor-test".equals(toolId)) return new MonitorTestScreen();
+        if ("qr-generator".equals(toolId)) return new QrGeneratorScreen();
+        if ("image-resizer".equals(toolId)) return new ImageResizerScreen();
         return null;
     }
 

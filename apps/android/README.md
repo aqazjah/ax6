@@ -73,4 +73,6 @@ Keep the SVG as the visual source of truth. When the mark changes, update the na
 | Hash Generator | Implemented in PR #14 | MD5/SHA digests; text and file input |
 | Timer & Stopwatch | Implemented in PR #15 | Countdown, pause/resume, stopwatch and laps |
 | Monitor Test | Implemented in PR #15 | Nine native display/pixel/color/gradient patterns |
-| Remaining catalogue | QR Generator and Image Resizer | Final two catalogue tools |
+| QR Generator | Implemented in PR #16 | Local QR generation, error correction and PNG export |
+| Image Resizer | Implemented in PR #16 | Document picker, aspect ratio, JPEG/PNG/WebP export |
+| Remaining catalogue | None in the 22-tool catalogue | Full regression and device acceptance remain |
