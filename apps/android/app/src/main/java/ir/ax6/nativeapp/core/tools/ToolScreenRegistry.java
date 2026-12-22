@@ -19,6 +19,10 @@ public final class ToolScreenRegistry {
         if ("timestamp-converter".equals(toolId)) return new TimestampConverterScreen();
         if ("color-picker".equals(toolId)) return new ColorPickerScreen();
         if ("contrast-checker".equals(toolId)) return new ContrastCheckerScreen();
+        if ("json-formatter".equals(toolId)) return new JsonFormatterScreen();
+        if ("base64".equals(toolId)) return new Base64Screen();
+        if ("url-encoder".equals(toolId)) return new UrlEncoderScreen();
+        if ("hash-generator".equals(toolId)) return new HashGeneratorScreen();
         return null;
     }
 

@@ -1,0 +1,12 @@
+package ir.ax6.nativeapp.core.tools;
+import android.content.*;import android.text.InputType;import android.view.*;import android.widget.*;import ir.ax6.nativeapp.R;
+public final class Base64Screen implements ToolScreen{
+ private EditText in,out;private CheckBox safe;
+ public View createContent(Context c){LinearLayout root=new LinearLayout(c);root.setOrientation(1);TextView d=new TextView(c);d.setText(R.string.encoding_description);root.addView(d,lp());in=field(c,R.string.encoding_input,false);root.addView(in,top(8));safe=new CheckBox(c);safe.setText(R.string.encoding_url_safe);root.addView(safe,lp());
+ LinearLayout row=new LinearLayout(c);Button enc=btn(c,R.string.encoding_encode),dec=btn(c,R.string.encoding_decode);row.addView(enc,new LinearLayout.LayoutParams(0,-2,1));row.addView(dec,new LinearLayout.LayoutParams(0,-2,1));root.addView(row,top(8));out=field(c,R.string.encoding_output,true);root.addView(out,top(8));
+ LinearLayout row2=new LinearLayout(c);Button swap=btn(c,R.string.encoding_swap),copy=btn(c,R.string.encoding_copy);row2.addView(swap,new LinearLayout.LayoutParams(0,-2,1));row2.addView(copy,new LinearLayout.LayoutParams(0,-2,1));root.addView(row2,top(8));
+ enc.setOnClickListener(v->out.setText(EncodingEngine.base64Encode(in.getText().toString(),safe.isChecked())));dec.setOnClickListener(v->{try{out.setText(EncodingEngine.base64Decode(in.getText().toString()));}catch(Exception e){out.setText(R.string.encoding_invalid);}});swap.setOnClickListener(v->{String s=in.getText().toString();in.setText(out.getText());out.setText(s);});copy.setOnClickListener(v->copy(c));return root;}
+ private void copy(Context c){ClipboardManager cm=(ClipboardManager)c.getSystemService(Context.CLIPBOARD_SERVICE);if(cm!=null)cm.setPrimaryClip(ClipData.newPlainText("Base64",out.getText()));}
+ private EditText field(Context c,int hint,boolean readOnly){EditText e=new EditText(c);e.setHint(hint);e.setMinLines(3);e.setGravity(Gravity.TOP|Gravity.START);e.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE);e.setTextColor(c.getResources().getColor(R.color.text_primary));e.setBackgroundResource(R.drawable.bg_search);if(readOnly){e.setTextIsSelectable(true);e.setKeyListener(null);}return e;}
+ private Button btn(Context c,int id){Button b=new Button(c);b.setText(id);b.setAllCaps(false);return b;}private LinearLayout.LayoutParams lp(){return new LinearLayout.LayoutParams(-1,-2);}private LinearLayout.LayoutParams top(int n){LinearLayout.LayoutParams p=lp();p.topMargin=n;return p;}
+}
