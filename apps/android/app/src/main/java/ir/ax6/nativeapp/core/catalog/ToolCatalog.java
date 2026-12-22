@@ -37,13 +37,22 @@ public final class ToolCatalog {
     }
     private ToolCatalog() { }
     public static List<ToolDefinition> all() { return TOOLS; }
+    /** Pure, locale-stable matcher so catalogue search behavior can be unit tested. */
+    public static boolean matchesQuery(String id, String title, String category, String query) {
+        if (query == null || query.trim().isEmpty()) return true;
+        String needle = query.trim().toLowerCase(Locale.ROOT);
+        return (id != null && id.toLowerCase(Locale.ROOT).contains(needle))
+                || (title != null && title.toLowerCase(Locale.ROOT).contains(needle))
+                || (category != null && category.toLowerCase(Locale.ROOT).contains(needle));
+    }
+
     public static List<ToolDefinition> search(Context context, String query) {
         if (query == null || query.isEmpty()) return TOOLS;
         List<ToolDefinition> found = new ArrayList<>();
         for (ToolDefinition tool : TOOLS) {
             String title = context.getString(tool.titleResId()).toLowerCase(Locale.ROOT);
             String category = context.getString(tool.categoryResId()).toLowerCase(Locale.ROOT);
-            if (title.contains(query) || category.contains(query) || tool.id().contains(query)) found.add(tool);
+            if (matchesQuery(tool.id(), title, category, query)) found.add(tool);
         }
         return found;
     }
