@@ -38,7 +38,7 @@ The generated native project is created at `apps/android/android/`. It is genera
 ## CI
 
 The `Android debug build` workflow:
-1. Installs the pinned Capacitor 8.2.0 packages.
+1. Installs the pinned Capacitor 8.7.1 packages.
 2. Re-runs the existing PWA and bilingual-copy validation against the shared web source.
 3. Generates the Android platform project.
 4. Builds a debug APK and uploads it as a short-lived Actions artifact.
