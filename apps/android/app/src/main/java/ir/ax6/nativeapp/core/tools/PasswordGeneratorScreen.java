@@ -132,7 +132,7 @@ public final class PasswordGeneratorScreen implements ToolScreen {
     private Button actionButton(Context context, int text) {
         Button button = new Button(context);
         button.setText(text);
-        button.setTextAllCaps(false);
+        button.setAllCaps(false);
         button.setTextColor(color(context, R.color.primary));
         GradientDrawable background = new GradientDrawable();
         background.setColor(color(context, R.color.accent_soft));
