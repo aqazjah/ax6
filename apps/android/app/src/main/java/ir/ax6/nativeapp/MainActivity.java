@@ -16,6 +16,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.text.util.Linkify;
 import android.view.Gravity;
 import android.widget.FrameLayout;
 import android.view.View;
@@ -262,7 +263,7 @@ public class MainActivity extends AppCompatActivity {
         String themeValue = "light".equals(theme) ? getString(R.string.theme_light) : "dark".equals(theme) ? getString(R.string.theme_dark) : getString(R.string.theme_system);
         settingRow("🌐", getString(R.string.settings_language), languageValue, v -> chooseLanguage());
         settingRow("◐", getString(R.string.settings_theme), themeValue, v -> chooseTheme());
-        settingRow("✦", getString(R.string.settings_about), getString(R.string.settings_about_value), null);
+        settingRow("✦", getString(R.string.settings_about), getString(R.string.app_description), v -> showAboutDialog());
         updateNavigation();
     }
 
@@ -286,7 +287,7 @@ public class MainActivity extends AppCompatActivity {
         content.addView(row, lp);
     }
 
-    private void addTools(List<ToolDefinition> tools) {
+    private void showAboutDialog() {\n        TextView details = text(getString(R.string.app_description) + "\\n\\n"\n                + "ax6.ir\\nhttps://ax6.ir\\n"\n                + "aghazjah.ir\\nhttps://aghazjah.ir\\n\\n"\n                + getString(R.string.app_developer), 14, color(R.color.text_primary), false);\n        details.setAutoLinkMask(Linkify.WEB_URLS);\n        details.setLinksClickable(true);\n        details.setPadding(dp(22), dp(12), dp(22), dp(12));\n        new AlertDialog.Builder(this).setTitle(R.string.settings_about)\n                .setView(details).setPositiveButton(android.R.string.ok, null).show();\n    }\n\n    private void addTools(List<ToolDefinition> tools) {
         for (ToolDefinition tool : tools) {
             LinearLayout card = row();
             card.setGravity(Gravity.CENTER_VERTICAL);
@@ -430,25 +431,18 @@ public class MainActivity extends AppCompatActivity {
         item.setText(glyph + "\n" + getString(id == R.id.nav_home ? R.string.nav_home : id == R.id.nav_tools ? R.string.nav_tools : R.string.nav_settings));
         item.setTextColor(color(active ? R.color.primary : R.color.text_secondary));
         item.setTypeface(Typeface.DEFAULT, active ? Typeface.BOLD : Typeface.NORMAL);
-        item.setBackground(rounded(Color.TRANSPARENT, dp(40)));
-        if (active) {
-            View indicator = findViewById(R.id.nav_indicator);
-            View navItems = findViewById(R.id.nav_items);
-            item.post(() -> {
-                int targetWidth = Math.max(dp(36), item.getWidth() - dp(8));
-                FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) indicator.getLayoutParams();
-                if (lp.width != targetWidth) { lp.width = targetWidth; indicator.setLayoutParams(lp); }
-                float targetX = navItems.getLeft() + item.getLeft() + dp(4);
-                indicator.animate().cancel();
-                if (animate) {
-                    indicator.animate().translationX(targetX).setDuration(300)
-                            .setInterpolator(new OvershootInterpolator(1.35f)).start();
-                    item.setScaleX(.94f); item.setScaleY(.94f);
-                    item.animate().scaleX(1f).scaleY(1f).setDuration(260)
-                            .setInterpolator(new OvershootInterpolator(2f)).start();
-                } else indicator.setTranslationX(targetX);
-            });
-        } else { item.setScaleX(1f); item.setScaleY(1f); }
+        GradientDrawable frame = rounded(color(active ? R.color.accent_soft : R.color.nav_surface), dp(15));
+        frame.setStroke(dp(1), color(active ? R.color.primary : R.color.outline));
+        item.setBackground(frame);
+        item.setPadding(dp(3), dp(2), dp(3), dp(2));
+        item.animate().cancel();
+        if (active && animate) {
+            item.setScaleX(.90f); item.setScaleY(.90f); item.setAlpha(.82f);
+            item.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(280)
+                    .setInterpolator(new OvershootInterpolator(1.8f)).start();
+        } else {
+            item.setScaleX(1f); item.setScaleY(1f); item.setAlpha(1f);
+        }
         item.setContentDescription(item.getText().toString().replace("\n", " "));
     }
 }

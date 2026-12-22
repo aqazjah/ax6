@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name">AX6</string>
     <string name="app_tagline">Free tools. No fuss.</string>
+    <string name="app_description">A practical collection of tools by AX6. Visit ax6.ir and aghazjah.ir for more.</string>
+    <string name="app_developer">Developer: آغازجه - صابر گوهردهی</string>
     <string name="hero_kicker">YOUR EVERYDAY TOOLKIT</string>
     <string name="hero_title">Small tools. Big help.</string>
     <string name="hero_subtitle">Useful utilities, gathered in one simple place.</string>

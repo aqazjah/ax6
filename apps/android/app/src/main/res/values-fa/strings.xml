@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name">AX6</string>
     <string name="app_tagline">ابزارهای رایگان، ساده و کاربردی</string>
+    <string name="app_description">مجموعه‌ای از ابزارهای کاربردی AX6. برای اطلاعات بیشتر به ax6.ir و aghazjah.ir سر بزنید.</string>
+    <string name="app_developer">توسعه‌دهنده: آغازجه - صابر گوهردهی</string>
     <string name="hero_kicker">جعبه‌ابزار روزمرهٔ شما</string>
     <string name="hero_title">ابزارهای کوچک، کمک‌های بزرگ</string>
     <string name="hero_subtitle">ابزارهای کاربردی، یک‌جا و ساده.</string>
