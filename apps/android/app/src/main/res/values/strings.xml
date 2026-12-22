@@ -55,4 +55,14 @@
     <string name="tool_contrast_checker">Contrast Checker</string>
     <string name="tool_random_number">Random Number</string>
     <string name="tool_timer_stopwatch">Timer &amp; Stopwatch</string>
+
+    <string name="word_counter_description">Paste or type text below. Counts update instantly and stay on your device.</string>
+    <string name="word_counter_input_hint">Start typing or paste your text here...</string>
+    <string name="word_counter_stats">Text statistics</string>
+    <string name="word_counter_words">Words</string>
+    <string name="word_counter_characters">Characters</string>
+    <string name="word_counter_no_spaces">Without whitespace</string>
+    <string name="word_counter_paragraphs">Paragraphs</string>
+    <string name="word_counter_reading_time">Estimated reading time: %1$d min</string>
+
 </resources>
