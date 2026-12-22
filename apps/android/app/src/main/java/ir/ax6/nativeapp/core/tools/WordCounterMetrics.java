@@ -6,7 +6,7 @@ public final class WordCounterMetrics {
 
     public static int countWords(String text) {
         if (text == null || text.trim().isEmpty()) return 0;
-        return text.trim().split("\\\\s+").length;
+        return text.trim().split("\\s+").length;
     }
 
     public static int countCharacters(String text) {
@@ -15,12 +15,12 @@ public final class WordCounterMetrics {
 
     public static int countCharactersWithoutWhitespace(String text) {
         if (text == null || text.isEmpty()) return 0;
-        return text.replaceAll("\\\\s", "").length();
+        return text.replaceAll("\\s", "").length();
     }
 
     public static int countParagraphs(String text) {
         if (text == null || text.trim().isEmpty()) return 0;
-        return text.trim().split("(?:\\\\r?\\\\n\\\\s*){2,}").length;
+        return text.trim().split("(?:\\r?\\n\\s*){2,}").length;
     }
 
     public static int estimatedReadingMinutes(String text) {
