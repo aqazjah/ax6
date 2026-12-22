@@ -76,6 +76,7 @@ public final class PasswordGeneratorScreen implements ToolScreen {
         output.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         output.setTextColor(color(context, R.color.text_primary));
         output.setSelectAllOnFocus(true);
+        output.setTextIsSelectable(true);
         output.setInputType(android.text.InputType.TYPE_CLASS_TEXT
                 | android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
         output.setPadding(dp(context, 12), dp(context, 12), dp(context, 12), dp(context, 12));
