@@ -17,6 +17,7 @@ GitHub Actions installs Gradle and the Android SDK, runs both tasks and uploads 
 
 ## Included foundation
 - Java + XML application shell and native navigation.
+- Edge-to-edge system-bar handling with top, bottom, side and display-cutout insets; physical-device confirmation remains required.
 - Home, searchable 22-tool catalogue and settings placeholders.
 - Persian/English Android resources; layout direction follows Android locale.
 - Light/dark resource themes follow system appearance.
@@ -26,7 +27,7 @@ GitHub Actions installs Gradle and the Android SDK, runs both tasks and uploads 
 - `ir.ax6.nativeapp.debug` is provisional and is not an approved production application ID.
 - No production signing, network permission, analytics, backend or third-party runtime dependency.
 - Tool cards currently show a placeholder. No HTML or JavaScript tool runtime is used.
-- The owner installed the initial native shell on a physical Android phone and confirmed installation and core navigation work. The refreshed visual design is awaiting a new APK/device pass; accessibility and detailed RTL/system-bar acceptance are still pending.
+- The owner installed the initial native shell on a physical Android phone and confirmed installation and core navigation work. The refreshed visual design is awaiting a new APK/device pass; accessibility, gesture navigation, detailed RTL and device-specific system-bar acceptance are still pending.
 
 
 ## AX6 visual identity (native)
