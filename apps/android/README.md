@@ -27,3 +27,21 @@ GitHub Actions installs Gradle and the Android SDK, runs both tasks and uploads 
 - No production signing, network permission, analytics, backend or third-party runtime dependency.
 - Tool cards currently show a placeholder. No HTML or JavaScript tool runtime is used.
 - The owner installed the initial native shell on a physical Android phone and confirmed installation and core navigation work. The refreshed visual design is awaiting a new APK/device pass; accessibility and detailed RTL/system-bar acceptance are still pending.
+
+
+## AX6 visual identity (native)
+
+The native shell follows the existing web design tokens rather than introducing a separate Android palette:
+- Background: `#0B0F14`
+- Surface/card: `#141A22`
+- Accent: `#3DD6C6`
+- Main text: `#EEF2F7`
+- Muted text: `#858C96`
+- Hairline border: `#252D37`
+
+The source mark is `brand/ax6-mark.svg` (a compact A/X/6 monogram). Android-native vector resources are derived from the same mark:
+- Launcher: `app/src/main/res/mipmap-anydpi*/ic_launcher*.xml`
+- In-app brand mark: `app/src/main/res/drawable/ic_ax6_mark.xml`
+- Monochrome notification/status-bar glyph: `app/src/main/res/drawable/ic_stat_ax6.xml`
+
+Keep the SVG as the visual source of truth. When the mark changes, update the native vector variants in the same PR. No bitmap density set or third-party icon dependency is required.
