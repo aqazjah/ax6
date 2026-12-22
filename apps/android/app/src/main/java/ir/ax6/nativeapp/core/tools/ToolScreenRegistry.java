@@ -23,6 +23,8 @@ public final class ToolScreenRegistry {
         if ("base64".equals(toolId)) return new Base64Screen();
         if ("url-encoder".equals(toolId)) return new UrlEncoderScreen();
         if ("hash-generator".equals(toolId)) return new HashGeneratorScreen();
+        if ("timer-stopwatch".equals(toolId)) return new TimerStopwatchScreen();
+        if ("monitor-test".equals(toolId)) return new MonitorTestScreen();
         return null;
     }
 

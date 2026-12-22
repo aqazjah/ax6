@@ -71,4 +71,6 @@ Keep the SVG as the visual source of truth. When the mark changes, update the na
 | Base64 | Implemented in PR #14 | UTF-8 and URL-safe encode/decode; file import |
 | URL Encoder | Implemented in PR #14 | URI/component encode and decode |
 | Hash Generator | Implemented in PR #14 | MD5/SHA digests; text and file input |
-| Remaining catalogue | Continue in stacked PRs | QR, image and final runtime work in later PRs |
+| Timer & Stopwatch | Implemented in PR #15 | Countdown, pause/resume, stopwatch and laps |
+| Monitor Test | Implemented in PR #15 | Nine native display/pixel/color/gradient patterns |
+| Remaining catalogue | QR Generator and Image Resizer | Final two catalogue tools |
