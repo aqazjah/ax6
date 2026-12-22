@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AX6 Native Preview</string>
-    <string name="app_tagline">A little toolbox for every day</string>
+    <string name="app_name">AX6</string>
+    <string name="app_tagline">Free tools. No fuss.</string>
     <string name="hero_kicker">YOUR EVERYDAY TOOLKIT</string>
     <string name="hero_title">Small tools. Big help.</string>
     <string name="hero_subtitle">Useful utilities, gathered in one simple place.</string>
@@ -14,7 +14,7 @@
     <string name="settings_language">Language</string>
     <string name="settings_language_value">Follows your Android system language</string>
     <string name="settings_theme">Appearance</string>
-    <string name="settings_theme_value">Follows your system light or dark mode</string>
+    <string name="settings_theme_value">AX6 signature dark theme</string>
     <string name="settings_about">About AX6</string>
     <string name="settings_about_value">A growing collection of practical tools</string>
     <string name="settings_note">More preferences will be added in later phases.</string>
