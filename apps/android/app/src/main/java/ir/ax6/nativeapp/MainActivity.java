@@ -1,6 +1,14 @@
 package ir.ax6.nativeapp;
 
-import android.app.Activity;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatDelegate;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.view.inputmethod.InputMethodManager;
+import android.view.animation.OvershootInterpolator;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -25,13 +33,30 @@ import ir.ax6.nativeapp.core.tools.ToolScreenRegistry;
 import java.util.List;
 import java.util.Locale;
 
-public class MainActivity extends Activity {
+public class MainActivity extends AppCompatActivity {
     private LinearLayout content;
     private EditText search;
     private String tab = "home";
     private ToolScreen currentToolScreen;
+    private boolean searchExpanded = false;
+    private String lastAnimatedTab = "";
+    private static final String PREFS = "ax6_preferences";
+    private static final String PREF_LANGUAGE = "language";
+    private static final String PREF_THEME = "theme";
+
+    @Override protected void attachBaseContext(Context newBase) {
+        String language = newBase.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(PREF_LANGUAGE, "");
+        if (language == null || language.isEmpty()) { super.attachBaseContext(newBase); return; }
+        java.util.Locale locale = new java.util.Locale(language);
+        java.util.Locale.setDefault(locale);
+        Configuration configuration = new Configuration(newBase.getResources().getConfiguration());
+        configuration.setLocale(locale);
+        configuration.setLayoutDirection(locale);
+        super.attachBaseContext(newBase.createConfigurationContext(configuration));
+    }
 
     @Override protected void onCreate(Bundle state) {
+        applySavedTheme();
         super.onCreate(state);
         configureSystemBars();
         setContentView(R.layout.activity_main);
@@ -41,6 +66,8 @@ public class MainActivity extends Activity {
         findViewById(R.id.nav_home).setOnClickListener(v -> showHome());
         findViewById(R.id.nav_tools).setOnClickListener(v -> showTools(""));
         findViewById(R.id.nav_settings).setOnClickListener(v -> showSettings());
+        findViewById(R.id.search_toggle).setOnClickListener(v -> expandSearch());
+        findViewById(R.id.search_close).setOnClickListener(v -> collapseSearch());
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int st, int count, int after) { }
             @Override public void onTextChanged(CharSequence s, int st, int before, int count) {
@@ -61,17 +88,16 @@ public class MainActivity extends Activity {
         Window window = getWindow();
         window.setStatusBarColor(Color.TRANSPARENT);
         window.setNavigationBarColor(Color.TRANSPARENT);
-        if (android.os.Build.VERSION.SDK_INT >= 29) {
-            window.setNavigationBarContrastEnforced(false);
-        }
-        if (android.os.Build.VERSION.SDK_INT >= 30) {
-            window.setDecorFitsSystemWindows(false);
-        } else {
-            getWindow().getDecorView().setSystemUiVisibility(
-                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
-        }
+        if (android.os.Build.VERSION.SDK_INT >= 29) window.setNavigationBarContrastEnforced(false);
+        int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+        boolean light = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                != Configuration.UI_MODE_NIGHT_YES;
+        if (light && android.os.Build.VERSION.SDK_INT >= 23) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (light && android.os.Build.VERSION.SDK_INT >= 26) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        window.getDecorView().setSystemUiVisibility(flags);
+        if (android.os.Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false);
     }
 
     private void applySystemBarInsets() {
@@ -105,10 +131,75 @@ public class MainActivity extends Activity {
         root.requestApplyInsets();
     }
 
+    private void expandSearch() {
+        if (searchExpanded) return;
+        searchExpanded = true;
+        View brand = findViewById(R.id.header_brand);
+        View toggle = findViewById(R.id.search_toggle);
+        View close = findViewById(R.id.search_close);
+        brand.animate().alpha(0f).scaleX(.92f).setDuration(120).withEndAction(() -> brand.setVisibility(View.GONE)).start();
+        toggle.setVisibility(View.GONE);
+        if (searchExpanded) collapseSearch();
+        close.setVisibility(View.VISIBLE);
+        search.setAlpha(0f); search.setScaleX(.96f);
+        search.animate().alpha(1f).scaleX(1f).setDuration(220).setInterpolator(new OvershootInterpolator(1.2f)).start();
+        search.requestFocus();
+        ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(search, InputMethodManager.SHOW_IMPLICIT);
+        showTools(search.getText().toString());
+    }
+
+    private void collapseSearch() {
+        if (!searchExpanded) return;
+        searchExpanded = false;
+        ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(search.getWindowToken(), 0);
+        search.setText("");
+        if (searchExpanded) collapseSearch();
+        findViewById(R.id.search_close).setVisibility(View.GONE);
+        View brand = findViewById(R.id.header_brand);
+        View toggle = findViewById(R.id.search_toggle);
+        brand.setVisibility(View.VISIBLE); brand.setAlpha(0f); brand.setScaleX(.96f);
+        brand.animate().alpha(1f).scaleX(1f).setDuration(220).setInterpolator(new OvershootInterpolator(1.15f)).start();
+        toggle.setVisibility(View.VISIBLE);
+        toggle.setScaleX(.85f); toggle.setScaleY(.85f);
+        toggle.animate().scaleX(1f).scaleY(1f).setDuration(220).setInterpolator(new OvershootInterpolator(2f)).start();
+        if ("tools".equals(tab)) showTools("");
+    }
+
+    private void applySavedTheme() {
+        String mode = getSharedPreferences(PREFS, MODE_PRIVATE).getString(PREF_THEME, "system");
+        int nightMode = "light".equals(mode) ? AppCompatDelegate.MODE_NIGHT_NO
+                : "dark".equals(mode) ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
+        AppCompatDelegate.setDefaultNightMode(nightMode);
+    }
+
+    private void chooseLanguage() {
+        String current = getSharedPreferences(PREFS, MODE_PRIVATE).getString(PREF_LANGUAGE, "");
+        String[] labels = {getString(R.string.language_system), getString(R.string.language_english), getString(R.string.language_persian)};
+        int selected = "en".equals(current) ? 1 : "fa".equals(current) ? 2 : 0;
+        new AlertDialog.Builder(this).setTitle(R.string.settings_language)
+                .setSingleChoiceItems(labels, selected, (dialog, which) -> {
+                    String next = which == 1 ? "en" : which == 2 ? "fa" : "";
+                    getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(PREF_LANGUAGE, next).apply();
+                    dialog.dismiss(); recreate();
+                }).setNegativeButton(android.R.string.cancel, null).show();
+    }
+
+    private void chooseTheme() {
+        String current = getSharedPreferences(PREFS, MODE_PRIVATE).getString(PREF_THEME, "system");
+        String[] labels = {getString(R.string.theme_system), getString(R.string.theme_light), getString(R.string.theme_dark)};
+        int selected = "light".equals(current) ? 1 : "dark".equals(current) ? 2 : 0;
+        new AlertDialog.Builder(this).setTitle(R.string.settings_theme)
+                .setSingleChoiceItems(labels, selected, (dialog, which) -> {
+                    String next = which == 1 ? "light" : which == 2 ? "dark" : "system";
+                    getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(PREF_THEME, next).apply();
+                    dialog.dismiss(); applySavedTheme(); recreate();
+                }).setNegativeButton(android.R.string.cancel, null).show();
+    }
+
     private void showHome() {
         currentToolScreen = null;
         tab = "home";
-        search.setVisibility(View.VISIBLE);
+        if (searchExpanded) collapseSearch();
         content.removeAllViews();
         addHero();
         sectionTitle(getString(R.string.featured_tools));
@@ -142,7 +233,6 @@ public class MainActivity extends Activity {
     private void showTools(String query) {
         currentToolScreen = null;
         tab = "tools";
-        search.setVisibility(View.VISIBLE);
         content.removeAllViews();
         sectionTitle(getString(R.string.tools_title));
         List<ToolDefinition> matches = ToolCatalog.search(this, query.toLowerCase(Locale.ROOT).trim(), BuildConfig.BAZAAR_BUILD);
@@ -162,20 +252,25 @@ public class MainActivity extends Activity {
     private void showSettings() {
         currentToolScreen = null;
         tab = "settings";
-        search.setVisibility(View.GONE);
+        if (searchExpanded) collapseSearch();
         content.removeAllViews();
         sectionTitle(getString(R.string.settings_title));
-        settingRow("🌐", getString(R.string.settings_language), getString(R.string.settings_language_value));
-        settingRow("◐", getString(R.string.settings_theme), getString(R.string.settings_theme_value));
-        settingRow("✦", getString(R.string.settings_about), getString(R.string.settings_about_value));
+        String language = getSharedPreferences(PREFS, MODE_PRIVATE).getString(PREF_LANGUAGE, "");
+        String languageValue = "fa".equals(language) ? getString(R.string.language_persian) : "en".equals(language) ? getString(R.string.language_english) : getString(R.string.language_system);
+        String theme = getSharedPreferences(PREFS, MODE_PRIVATE).getString(PREF_THEME, "system");
+        String themeValue = "light".equals(theme) ? getString(R.string.theme_light) : "dark".equals(theme) ? getString(R.string.theme_dark) : getString(R.string.theme_system);
+        settingRow("🌐", getString(R.string.settings_language), languageValue, v -> chooseLanguage());
+        settingRow("◐", getString(R.string.settings_theme), themeValue, v -> chooseTheme());
+        settingRow("✦", getString(R.string.settings_about), getString(R.string.settings_about_value), null);
         updateNavigation();
     }
 
-    private void settingRow(String icon, String title, String subtitle) {
+    private void settingRow(String icon, String title, String subtitle, View.OnClickListener listener) {
         LinearLayout row = row();
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(14), dp(14), dp(14), dp(14));
         row.setBackground(cardBackground());
+        if (listener != null) { row.setClickable(true); row.setFocusable(true); row.setOnClickListener(listener); }
         TextView glyph = iconTile(icon, color(R.color.accent_soft), color(R.color.primary));
         row.addView(glyph, new LinearLayout.LayoutParams(dp(44), dp(44)));
         LinearLayout labels = column();
@@ -220,7 +315,7 @@ public class MainActivity extends Activity {
 
     private void openTool(ToolDefinition tool) {
         tab = "tools";
-        search.setVisibility(View.GONE);
+        if (searchExpanded) collapseSearch();
         content.removeAllViews();
         sectionTitle(getString(tool.titleResId()));
         ToolScreen screen = ToolScreenRegistry.create(tool.id());
@@ -321,18 +416,25 @@ public class MainActivity extends Activity {
     }
 
     private void updateNavigation() {
-        setNav(R.id.nav_home, "home", "⌂");
-        setNav(R.id.nav_tools, "tools", "▦");
-        setNav(R.id.nav_settings, "settings", "⚙");
+        boolean animate = !tab.equals(lastAnimatedTab);
+        setNav(R.id.nav_home, "home", "⌂", animate);
+        setNav(R.id.nav_tools, "tools", "▦", animate);
+        setNav(R.id.nav_settings, "settings", "⚙", animate);
+        lastAnimatedTab = tab;
     }
 
-    private void setNav(int id, String key, String glyph) {
+    private void setNav(int id, String key, String glyph, boolean animate) {
         TextView item = findViewById(id);
         boolean active = tab.equals(key);
         item.setText(glyph + "\n" + getString(id == R.id.nav_home ? R.string.nav_home : id == R.id.nav_tools ? R.string.nav_tools : R.string.nav_settings));
         item.setTextColor(color(active ? R.color.primary : R.color.text_secondary));
         item.setTypeface(Typeface.DEFAULT, active ? Typeface.BOLD : Typeface.NORMAL);
-        item.setBackground(active ? rounded(color(R.color.accent_soft), dp(14)) : rounded(Color.TRANSPARENT, dp(14)));
+        item.setBackground(active ? rounded(color(R.color.accent_soft), dp(40)) : rounded(Color.TRANSPARENT, dp(40)));
+        if (active && animate) {
+            item.animate().cancel(); item.setScaleX(.90f); item.setScaleY(.90f);
+            item.animate().scaleX(1.06f).scaleY(1.06f).setDuration(180).setInterpolator(new OvershootInterpolator(2.1f))
+                    .withEndAction(() -> item.animate().scaleX(1f).scaleY(1f).setDuration(100).start()).start();
+        } else if (!active) { item.setScaleX(1f); item.setScaleY(1f); }
         item.setContentDescription(item.getText().toString().replace("\n", " "));
     }
 }
