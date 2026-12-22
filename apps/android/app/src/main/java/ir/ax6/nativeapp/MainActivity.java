@@ -1,0 +1,314 @@
+package ir.ax6.nativeapp;
+
+import android.app.Activity;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import ir.ax6.nativeapp.core.catalog.ToolCatalog;
+import ir.ax6.nativeapp.core.catalog.ToolDefinition;
+
+import java.util.List;
+import java.util.Locale;
+
+public class MainActivity extends Activity {
+    private LinearLayout content;
+    private EditText search;
+    private String tab = "home";
+
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        configureSystemBars();
+        setContentView(R.layout.activity_main);
+        applySystemBarInsets();
+        content = findViewById(R.id.content_container);
+        search = findViewById(R.id.search_input);
+        findViewById(R.id.nav_home).setOnClickListener(v -> showHome());
+        findViewById(R.id.nav_tools).setOnClickListener(v -> showTools(""));
+        findViewById(R.id.nav_settings).setOnClickListener(v -> showSettings());
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int st, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int st, int before, int count) {
+                if (!s.toString().trim().isEmpty()) showTools(s.toString());
+                else if ("tools".equals(tab)) showTools("");
+            }
+            @Override public void afterTextChanged(Editable e) { }
+        });
+        showHome();
+    }
+
+    private void configureSystemBars() {
+        Window window = getWindow();
+        window.setStatusBarColor(Color.TRANSPARENT);
+        window.setNavigationBarColor(Color.TRANSPARENT);
+        if (android.os.Build.VERSION.SDK_INT >= 29) {
+            window.setNavigationBarContrastEnforced(false);
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            window.setDecorFitsSystemWindows(false);
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        }
+    }
+
+    private void applySystemBarInsets() {
+        View root = findViewById(R.id.root_container);
+        final int left = root.getPaddingLeft();
+        final int top = root.getPaddingTop();
+        final int right = root.getPaddingRight();
+        final int bottom = root.getPaddingBottom();
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            int insetLeft;
+            int insetTop;
+            int insetRight;
+            int insetBottom;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets bars = insets.getInsets(
+                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                insetLeft = bars.left;
+                insetTop = bars.top;
+                insetRight = bars.right;
+                insetBottom = bars.bottom;
+            } else {
+                insetLeft = insets.getSystemWindowInsetLeft();
+                insetTop = insets.getSystemWindowInsetTop();
+                insetRight = insets.getSystemWindowInsetRight();
+                insetBottom = insets.getSystemWindowInsetBottom();
+            }
+            view.setPadding(left + insetLeft, top + insetTop,
+                    right + insetRight, bottom + insetBottom);
+            return insets;
+        });
+        root.requestApplyInsets();
+    }
+
+    private void showHome() {
+        tab = "home";
+        search.setVisibility(View.VISIBLE);
+        content.removeAllViews();
+        addHero();
+        sectionTitle(getString(R.string.featured_tools));
+        addTools(ToolCatalog.all().subList(0, 4));
+        sectionTitle(getString(R.string.tools_title));
+        TextView count = text(getString(R.string.all_tools_count, ToolCatalog.all().size()), 12, color(R.color.text_secondary), false);
+        count.setPadding(0, dp(2), 0, dp(10));
+        content.addView(count);
+        action(getString(R.string.browse_tools), ignored -> showTools(""));
+        updateNavigation();
+    }
+
+    private void addHero() {
+        LinearLayout hero = column();
+        hero.setPadding(dp(20), dp(22), dp(20), dp(22));
+        hero.setBackgroundResource(R.drawable.bg_hero);
+        TextView kicker = text(getString(R.string.hero_kicker), 10, color(R.color.primary), true);
+        kicker.setAlpha(.78f);
+        hero.addView(kicker, params());
+        TextView title = text(getString(R.string.hero_title), 25, color(R.color.text_primary), true);
+        title.setPadding(0, dp(10), 0, dp(7));
+        hero.addView(title, params());
+        TextView subtitle = text(getString(R.string.hero_subtitle), 13, color(R.color.text_secondary), false);
+        subtitle.setAlpha(1f);
+        hero.addView(subtitle, params());
+        LinearLayout.LayoutParams lp = params();
+        lp.bottomMargin = dp(18);
+        content.addView(hero, lp);
+    }
+
+    private void showTools(String query) {
+        tab = "tools";
+        search.setVisibility(View.VISIBLE);
+        content.removeAllViews();
+        sectionTitle(getString(R.string.tools_title));
+        List<ToolDefinition> matches = ToolCatalog.search(this, query.toLowerCase(Locale.ROOT).trim());
+        TextView count = text(getString(R.string.all_tools_count, matches.size()), 12, color(R.color.text_secondary), false);
+        count.setPadding(0, 0, 0, dp(12));
+        content.addView(count);
+        if (matches.isEmpty()) {
+            TextView empty = text(getString(R.string.no_results), 14, color(R.color.text_secondary), false);
+            empty.setPadding(0, dp(24), 0, dp(24));
+            content.addView(empty);
+        } else {
+            addTools(matches);
+        }
+        updateNavigation();
+    }
+
+    private void showSettings() {
+        tab = "settings";
+        search.setVisibility(View.GONE);
+        content.removeAllViews();
+        sectionTitle(getString(R.string.settings_title));
+        settingRow("🌐", getString(R.string.settings_language), getString(R.string.settings_language_value));
+        settingRow("◐", getString(R.string.settings_theme), getString(R.string.settings_theme_value));
+        settingRow("✦", getString(R.string.settings_about), getString(R.string.settings_about_value));
+        updateNavigation();
+    }
+
+    private void settingRow(String icon, String title, String subtitle) {
+        LinearLayout row = row();
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(14), dp(14), dp(14), dp(14));
+        row.setBackground(cardBackground());
+        TextView glyph = iconTile(icon, color(R.color.accent_soft), color(R.color.primary));
+        row.addView(glyph, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        LinearLayout labels = column();
+        labels.setPadding(dp(12), 0, dp(8), 0);
+        labels.addView(text(title, 14, color(R.color.text_primary), true), params());
+        TextView detail = text(subtitle, 11, color(R.color.text_secondary), false);
+        detail.setPadding(0, dp(4), 0, 0);
+        labels.addView(detail, params());
+        row.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams lp = params();
+        lp.bottomMargin = dp(10);
+        content.addView(row, lp);
+    }
+
+    private void addTools(List<ToolDefinition> tools) {
+        for (ToolDefinition tool : tools) {
+            LinearLayout card = row();
+            card.setGravity(Gravity.CENTER_VERTICAL);
+            card.setPadding(dp(13), dp(12), dp(13), dp(12));
+            card.setBackground(cardBackground());
+            String glyph = iconFor(tool);
+            TextView icon = iconTile(glyph, color(R.color.accent_soft), color(R.color.primary));
+            card.addView(icon, new LinearLayout.LayoutParams(dp(46), dp(46)));
+            LinearLayout labels = column();
+            labels.setPadding(dp(12), 0, dp(6), 0);
+            labels.addView(text(getString(tool.titleResId()), 14, color(R.color.text_primary), true), params());
+            TextView category = text(getString(tool.categoryResId()), 11, color(R.color.text_secondary), false);
+            category.setPadding(0, dp(4), 0, 0);
+            labels.addView(category, params());
+            card.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView arrow = text("›", 24, color(R.color.text_secondary), false);
+            card.addView(arrow, new LinearLayout.LayoutParams(dp(22), -2));
+            card.setContentDescription(getString(R.string.open_tool_format, getString(tool.titleResId())));
+            card.setFocusable(true);
+            card.setClickable(true);
+            card.setOnClickListener(v -> {
+                content.removeAllViews();
+                sectionTitle(getString(tool.titleResId()));
+                TextView message = text(getString(R.string.tool_coming_soon), 14, color(R.color.text_secondary), false);
+                message.setPadding(0, dp(8), 0, dp(20));
+                content.addView(message);
+                action(getString(R.string.back_to_tools), ignored -> showTools(""));
+            });
+            LinearLayout.LayoutParams lp = params();
+            lp.bottomMargin = dp(9);
+            content.addView(card, lp);
+        }
+    }
+
+    private String iconFor(ToolDefinition tool) {
+        int category = tool.categoryResId();
+        if (category == R.string.category_text) return "✎";
+        if (category == R.string.category_development) return "{ }";
+        if (category == R.string.category_calculation) return "＋";
+        if (category == R.string.category_design) return "◈";
+        if (category == R.string.category_security) return "⌑";
+        return "✦";
+    }
+
+    private void sectionTitle(String value) {
+        TextView heading = text(value, 18, color(R.color.text_primary), true);
+        heading.setPadding(0, dp(8), 0, dp(11));
+        content.addView(heading, params());
+    }
+
+    private void action(String label, View.OnClickListener listener) {
+        TextView button = text(label + "  →", 14, color(R.color.primary), true);
+        button.setGravity(Gravity.CENTER);
+        button.setPadding(dp(14), dp(13), dp(14), dp(13));
+        button.setBackground(rounded(color(R.color.accent_soft), dp(12)));
+        button.setFocusable(true);
+        button.setClickable(true);
+        button.setOnClickListener(listener);
+        LinearLayout.LayoutParams lp = params();
+        lp.topMargin = dp(4);
+        content.addView(button, lp);
+    }
+
+    private TextView iconTile(String value, int background, int foreground) {
+        TextView icon = text(value, 19, foreground, true);
+        icon.setGravity(Gravity.CENTER);
+        icon.setBackground(rounded(background, dp(14)));
+        return icon;
+    }
+
+    private TextView text(String value, int size, int textColor, boolean bold) {
+        TextView view = new TextView(this);
+        view.setText(value);
+        view.setTextSize(size);
+        view.setTextColor(textColor);
+        if (bold) view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        view.setGravity(Gravity.CENTER_VERTICAL);
+        return view;
+    }
+
+    private LinearLayout column() {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        return layout;
+    }
+
+    private LinearLayout row() {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.HORIZONTAL);
+        return layout;
+    }
+
+    private GradientDrawable rounded(int fill, int radius) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setColor(fill);
+        drawable.setCornerRadius(radius);
+        return drawable;
+    }
+
+    private GradientDrawable cardBackground() {
+        GradientDrawable drawable = rounded(color(R.color.surface_card), dp(17));
+        drawable.setStroke(dp(1), color(R.color.outline));
+        return drawable;
+    }
+
+    private int color(int id) {
+        return getResources().getColor(id);
+    }
+
+    private LinearLayout.LayoutParams params() {
+        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void updateNavigation() {
+        setNav(R.id.nav_home, "home", "⌂");
+        setNav(R.id.nav_tools, "tools", "▦");
+        setNav(R.id.nav_settings, "settings", "⚙");
+    }
+
+    private void setNav(int id, String key, String glyph) {
+        TextView item = findViewById(id);
+        boolean active = tab.equals(key);
+        item.setText(glyph + "\n" + getString(id == R.id.nav_home ? R.string.nav_home : id == R.id.nav_tools ? R.string.nav_tools : R.string.nav_settings));
+        item.setTextColor(color(active ? R.color.primary : R.color.text_secondary));
+        item.setTypeface(Typeface.DEFAULT, active ? Typeface.BOLD : Typeface.NORMAL);
+        item.setBackground(active ? rounded(color(R.color.accent_soft), dp(14)) : rounded(Color.TRANSPARENT, dp(14)));
+        item.setContentDescription(item.getText().toString().replace("\n", " "));
+    }
+}

@@ -1,0 +1,48 @@
+# AX6 Native Android — Phase 1
+
+A genuinely native Android application built with Java and XML Views. The app does not load the website and has no WebView, Capacitor, TWA or Jetpack Compose runtime.
+
+## Build requirements
+- JDK 17
+- Gradle 8.13
+- Android SDK Platform 36 / Build Tools 36.0.0
+
+## Build and test
+Run from this directory:
+```bash
+gradle --no-daemon :app:assembleDebug
+gradle --no-daemon :app:testDebugUnitTest
+```
+GitHub Actions installs Gradle and the Android SDK, runs both tasks and uploads a debug APK. The first slice intentionally has no committed Gradle wrapper JAR; wrapper generation can follow after the hosted build is verified.
+
+## Included foundation
+- Java + XML application shell and native navigation.
+- Edge-to-edge system-bar handling with top, bottom, side and display-cutout insets; physical-device confirmation remains required.
+- Home, searchable 22-tool catalogue and settings placeholders.
+- Persian/English Android resources; layout direction follows Android locale.
+- Light/dark resource themes follow system appearance.
+- Shared tool screen contract and catalogue unit tests.
+
+## Deliberate limitations
+- `ir.ax6.nativeapp.debug` is provisional and is not an approved production application ID.
+- No production signing, network permission, analytics, backend or third-party runtime dependency.
+- Tool cards currently show a placeholder. No HTML or JavaScript tool runtime is used.
+- The owner installed the initial native shell on a physical Android phone and confirmed installation and core navigation work. The refreshed visual design is awaiting a new APK/device pass; accessibility, gesture navigation, detailed RTL and device-specific system-bar acceptance are still pending.
+
+
+## AX6 visual identity (native)
+
+The native shell follows the existing web design tokens rather than introducing a separate Android palette:
+- Background: `#0B0F14`
+- Surface/card: `#141A22`
+- Accent: `#3DD6C6`
+- Main text: `#EEF2F7`
+- Muted text: `#858C96`
+- Hairline border: `#252D37`
+
+The source mark is `brand/ax6-mark.svg` (a compact A/X/6 monogram). Android-native vector resources are derived from the same mark:
+- Launcher: `app/src/main/res/mipmap-anydpi*/ic_launcher*.xml`
+- In-app brand mark: `app/src/main/res/drawable/ic_ax6_mark.xml`
+- Monochrome notification/status-bar glyph: `app/src/main/res/drawable/ic_stat_ax6.xml`
+
+Keep the SVG as the visual source of truth. When the mark changes, update the native vector variants in the same PR. No bitmap density set or third-party icon dependency is required.

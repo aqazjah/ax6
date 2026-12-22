@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#3DD6C6</color><color name="primary_dark">#2FC4B4</color>
+    <color name="surface">#0B0F14</color><color name="surface_card">#141A22</color>
+    <color name="surface_card_hover">#171E28</color><color name="surface_input">#090D12</color>
+    <color name="text_primary">#EEF2F7</color><color name="text_secondary">#858C96</color>
+    <color name="outline">#252D37</color><color name="accent_soft">#183B3A</color>
+    <color name="hero_start">#141A22</color><color name="hero_end">#102B2A</color>
+    <color name="nav_surface">#0F141B</color>
+</resources>
