@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "check:web": "node ../../scripts/check-pwa.mjs && node ../../scripts/check-copy.mjs",
+    "check:web": "cd ../.. && node scripts/check-pwa.mjs && node scripts/check-copy.mjs",
     "android:add": "cap add android",
     "android:sync": "cap sync android",
     "android:build:debug": "cd android && ./gradlew assembleDebug"
