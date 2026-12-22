@@ -55,7 +55,7 @@ public class MainActivity extends Activity {
         TextView count = text(getString(R.string.all_tools_count, ToolCatalog.all().size()), 12, color(R.color.text_secondary), false);
         count.setPadding(0, dp(2), 0, dp(10));
         content.addView(count);
-        action(getString(R.string.browse_tools), this::showTools);
+        action(getString(R.string.browse_tools), ignored -> showTools(""));
         updateNavigation();
     }
 
