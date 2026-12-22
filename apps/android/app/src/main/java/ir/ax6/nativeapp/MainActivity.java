@@ -287,7 +287,19 @@ public class MainActivity extends AppCompatActivity {
         content.addView(row, lp);
     }
 
-    private void showAboutDialog() {\n        TextView details = text(getString(R.string.app_description) + "\\n\\n"\n                + "ax6.ir\\nhttps://ax6.ir\\n"\n                + "aghazjah.ir\\nhttps://aghazjah.ir\\n\\n"\n                + getString(R.string.app_developer), 14, color(R.color.text_primary), false);\n        details.setAutoLinkMask(Linkify.WEB_URLS);\n        details.setLinksClickable(true);\n        details.setPadding(dp(22), dp(12), dp(22), dp(12));\n        new AlertDialog.Builder(this).setTitle(R.string.settings_about)\n                .setView(details).setPositiveButton(android.R.string.ok, null).show();\n    }\n\n    private void addTools(List<ToolDefinition> tools) {
+    private void showAboutDialog() {
+        TextView details = text(getString(R.string.app_description) + "\n\n"
+                + "https://ax6.ir\n"
+                + "https://aghazjah.ir\n\n"
+                + getString(R.string.app_developer), 14, color(R.color.text_primary), false);
+        details.setAutoLinkMask(Linkify.WEB_URLS);
+        details.setLinksClickable(true);
+        details.setPadding(dp(22), dp(12), dp(22), dp(12));
+        new AlertDialog.Builder(this).setTitle(R.string.settings_about)
+                .setView(details).setPositiveButton(android.R.string.ok, null).show();
+    }
+
+    private void addTools(List<ToolDefinition> tools) {
         for (ToolDefinition tool : tools) {
             LinearLayout card = row();
             card.setGravity(Gravity.CENTER_VERTICAL);
