@@ -62,15 +62,15 @@ public class MainActivity extends Activity {
     private void addHero() {
         LinearLayout hero = column();
         hero.setPadding(dp(20), dp(22), dp(20), dp(22));
-        hero.setBackground(rounded(color(R.color.hero_start), dp(22)));
-        TextView kicker = text(getString(R.string.hero_kicker), 10, Color.WHITE, true);
+        hero.setBackgroundResource(R.drawable.bg_hero);
+        TextView kicker = text(getString(R.string.hero_kicker), 10, color(R.color.primary), true);
         kicker.setAlpha(.78f);
         hero.addView(kicker, params());
-        TextView title = text(getString(R.string.hero_title), 25, Color.WHITE, true);
+        TextView title = text(getString(R.string.hero_title), 25, color(R.color.text_primary), true);
         title.setPadding(0, dp(10), 0, dp(7));
         hero.addView(title, params());
-        TextView subtitle = text(getString(R.string.hero_subtitle), 13, Color.WHITE, false);
-        subtitle.setAlpha(.86f);
+        TextView subtitle = text(getString(R.string.hero_subtitle), 13, color(R.color.text_secondary), false);
+        subtitle.setAlpha(1f);
         hero.addView(subtitle, params());
         LinearLayout.LayoutParams lp = params();
         lp.bottomMargin = dp(18);
@@ -181,7 +181,7 @@ public class MainActivity extends Activity {
         TextView button = text(label + "  →", 14, color(R.color.primary), true);
         button.setGravity(Gravity.CENTER);
         button.setPadding(dp(14), dp(13), dp(14), dp(13));
-        button.setBackground(rounded(color(R.color.accent_soft), dp(14)));
+        button.setBackground(rounded(color(R.color.accent_soft), dp(12)));
         button.setFocusable(true);
         button.setClickable(true);
         button.setOnClickListener(listener);
