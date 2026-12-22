@@ -7,6 +7,14 @@ public final class ToolScreenRegistry {
     public static ToolScreen create(String toolId) {
         if ("word-counter".equals(toolId)) return new WordCounterScreen();
         if ("password-generator".equals(toolId)) return new PasswordGeneratorScreen();
+        if ("bmi-calculator".equals(toolId)) return new CalculatorScreen("bmi-calculator");
+        if ("percentage-calculator".equals(toolId)) return new CalculatorScreen("percentage-calculator");
+        if ("age-calculator".equals(toolId)) return new CalculatorScreen("age-calculator");
+        if ("tip-calculator".equals(toolId)) return new CalculatorScreen("tip-calculator");
+        if ("uuid-generator".equals(toolId)) return new TextUtilityScreen("uuid-generator");
+        if ("lorem-ipsum".equals(toolId)) return new TextUtilityScreen("lorem-ipsum");
+        if ("case-converter".equals(toolId)) return new TextUtilityScreen("case-converter");
+        if ("random-number".equals(toolId)) return new TextUtilityScreen("random-number");
         return null;
     }
 
