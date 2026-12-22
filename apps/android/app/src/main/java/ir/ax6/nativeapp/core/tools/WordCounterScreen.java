@@ -19,7 +19,6 @@ public final class WordCounterScreen implements ToolScreen {
     private TextView charactersValue;
     private TextView compactCharactersValue;
     private TextView paragraphsValue;
-    private TextView readingValue;
 
     @Override public View createContent(Context context) {
         LinearLayout root = new LinearLayout(context);
@@ -53,7 +52,6 @@ public final class WordCounterScreen implements ToolScreen {
         charactersValue = new TextView(context);
         compactCharactersValue = new TextView(context);
         paragraphsValue = new TextView(context);
-        readingValue = new TextView(context);
 
         addMetricRow(context, root,
                 metric(context, R.string.word_counter_words, wordsValue),
@@ -65,7 +63,6 @@ public final class WordCounterScreen implements ToolScreen {
         TextView reading = label(context, "", 12, context.getResources().getColor(R.color.text_secondary), false);
         reading.setPadding(0, dp(context, 10), 0, 0);
         root.addView(reading, matchWrap());
-        readingValue.setTag(reading);
 
         input.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
