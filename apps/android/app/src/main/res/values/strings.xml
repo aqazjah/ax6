@@ -141,4 +141,13 @@ Per person: %3$s</string>
     <string name="monitor_uniformity">Uniformity</string><string name="monitor_color_distances">Color Distances</string>
     <string name="monitor_gradients">Gradients</string><string name="monitor_sharpness">Sharpness</string>
     <string name="monitor_viewing_angle">Viewing Angle</string><string name="monitor_gamma">Gamma</string><string name="monitor_response_time">Response Time</string>
+    <string name="qr_description">Create a QR code from text or a web address. Everything stays on your device.</string>
+    <string name="qr_input">Text or URL</string><string name="qr_error_correction">Error correction</string><string name="qr_module_size">Module size</string>
+    <string name="qr_generate">Generate QR</string><string name="qr_save">Save PNG</string><string name="qr_saved">QR image saved.</string><string name="qr_invalid">Enter text or a URL first.</string><string name="qr_too_long">This content is too long for a QR code.</string>
+    <string name="image_description">Resize an image and export it as JPEG, PNG or WebP.</string>
+    <string name="image_choose">Choose image</string><string name="image_width">Width (px)</string><string name="image_height">Height (px)</string>
+    <string name="image_keep_ratio">Keep aspect ratio</string><string name="image_format">Output format</string><string name="image_quality">Quality</string>
+    <string name="image_resize">Resize</string><string name="image_save">Save image</string><string name="image_choose_first">Choose an image first.</string><string name="image_invalid_size">Enter valid dimensions (1–8192 px).</string><string name="image_saved">Resized image saved.</string><string name="image_load_failed">Could not open this image.</string>
+    <string name="encoding_choose_file">Choose file to encode</string><string name="encoding_file_encoded">File encoded (%1$d bytes).</string>
+    <string name="hash_choose_file">Choose file to hash</string><string name="hash_file_loaded">File loaded (%1$d bytes).</string>
 </resources>
