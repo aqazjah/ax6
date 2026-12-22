@@ -1,0 +1,22 @@
+{
+  "name": "@ax6/android",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Android wrapper for the AX6 browser tools using the shared web application.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check:web": "node ../../scripts/check-pwa.mjs && node ../../scripts/check-copy.mjs",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:build:debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}
