@@ -112,9 +112,9 @@ public class MainActivity extends Activity {
         content.removeAllViews();
         addHero();
         sectionTitle(getString(R.string.featured_tools));
-        addTools(ToolCatalog.all().subList(0, 4));
+        addTools(ToolCatalog.visible(BuildConfig.BAZAAR_BUILD).subList(0, Math.min(4, ToolCatalog.visible(BuildConfig.BAZAAR_BUILD).size())));
         sectionTitle(getString(R.string.tools_title));
-        TextView count = text(getString(R.string.all_tools_count, ToolCatalog.all().size()), 12, color(R.color.text_secondary), false);
+        TextView count = text(getString(R.string.all_tools_count, ToolCatalog.visible(BuildConfig.BAZAAR_BUILD).size()), 12, color(R.color.text_secondary), false);
         count.setPadding(0, dp(2), 0, dp(10));
         content.addView(count);
         action(getString(R.string.browse_tools), ignored -> showTools(""));
@@ -145,7 +145,7 @@ public class MainActivity extends Activity {
         search.setVisibility(View.VISIBLE);
         content.removeAllViews();
         sectionTitle(getString(R.string.tools_title));
-        List<ToolDefinition> matches = ToolCatalog.search(this, query.toLowerCase(Locale.ROOT).trim());
+        List<ToolDefinition> matches = ToolCatalog.search(this, query.toLowerCase(Locale.ROOT).trim(), BuildConfig.BAZAAR_BUILD);
         TextView count = text(getString(R.string.all_tools_count, matches.size()), 12, color(R.color.text_secondary), false);
         count.setPadding(0, 0, 0, dp(12));
         content.addView(count);

@@ -8,9 +8,18 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class ToolCatalogTest {
-    @Test public void containsTwentyTwoTools() {
+    @Test public void fullDistributionContainsAllTwentyTwoTools() {
         assertEquals(22, ToolCatalog.all().size());
+        assertEquals(22, ToolCatalog.visible(false).size());
     }
+
+    @Test public void bazaarBuildTemporarilyHoldsFourAdjacentTools() {
+        assertEquals(18, ToolCatalog.visible(true).size());
+        assertTrue(BazaarToolPolicy.isOnReviewHold("base64"));
+        assertTrue(BazaarToolPolicy.isOnReviewHold("password-generator"));
+        assertFalse(BazaarToolPolicy.isOnReviewHold("word-counter"));
+    }
+
     @Test public void idsAreUnique() {
         Set<String> ids = new HashSet<>();
         for (ToolDefinition tool : ToolCatalog.all()) {
@@ -18,6 +27,7 @@ public class ToolCatalogTest {
             ids.add(tool.id());
         }
     }
+
     @Test public void searchesByToolTitle() {
         assertTrue(ToolCatalog.matchesQuery("password-generator", "Password Generator", "Security", "password"));
     }
