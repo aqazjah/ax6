@@ -26,4 +26,4 @@ GitHub Actions installs Gradle and the Android SDK, runs both tasks and uploads 
 - `ir.ax6.nativeapp.debug` is provisional and is not an approved production application ID.
 - No production signing, network permission, analytics, backend or third-party runtime dependency.
 - Tool cards currently show a placeholder. No HTML or JavaScript tool runtime is used.
-- Physical-device, accessibility and visual acceptance remain unverified; CI success alone does not prove device acceptance.
+- The owner installed the initial native shell on a physical Android phone and confirmed installation and core navigation work. The refreshed visual design is awaiting a new APK/device pass; accessibility and detailed RTL/system-bar acceptance are still pending.
