@@ -1,12 +1,15 @@
 package ir.ax6.nativeapp;
 
 import android.app.Activity;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.Button;
+import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -45,79 +48,215 @@ public class MainActivity extends Activity {
         tab = "home";
         search.setVisibility(View.VISIBLE);
         content.removeAllViews();
-        heading(getString(R.string.home_title));
-        paragraph(getString(R.string.home_subtitle));
-        action(getString(R.string.browse_tools), v -> showTools(""));
-        heading(getString(R.string.featured_tools));
+        addHero();
+        sectionTitle(getString(R.string.featured_tools));
         addTools(ToolCatalog.all().subList(0, 4));
+        sectionTitle(getString(R.string.tools_title));
+        TextView count = text(getString(R.string.all_tools_count, ToolCatalog.all().size()), 12, color(R.color.text_secondary), false);
+        count.setPadding(0, dp(2), 0, dp(10));
+        content.addView(count);
+        action(getString(R.string.browse_tools), this::showTools);
+        updateNavigation();
+    }
+
+    private void addHero() {
+        LinearLayout hero = column();
+        hero.setPadding(dp(20), dp(22), dp(20), dp(22));
+        hero.setBackground(rounded(color(R.color.hero_start), dp(22)));
+        TextView kicker = text(getString(R.string.hero_kicker), 10, Color.WHITE, true);
+        kicker.setAlpha(.78f);
+        hero.addView(kicker, params());
+        TextView title = text(getString(R.string.hero_title), 25, Color.WHITE, true);
+        title.setPadding(0, dp(10), 0, dp(7));
+        hero.addView(title, params());
+        TextView subtitle = text(getString(R.string.hero_subtitle), 13, Color.WHITE, false);
+        subtitle.setAlpha(.86f);
+        hero.addView(subtitle, params());
+        LinearLayout.LayoutParams lp = params();
+        lp.bottomMargin = dp(18);
+        content.addView(hero, lp);
     }
 
     private void showTools(String query) {
         tab = "tools";
         search.setVisibility(View.VISIBLE);
         content.removeAllViews();
-        heading(getString(R.string.tools_title));
+        sectionTitle(getString(R.string.tools_title));
         List<ToolDefinition> matches = ToolCatalog.search(this, query.toLowerCase(Locale.ROOT).trim());
-        if (matches.isEmpty()) { paragraph(getString(R.string.no_results)); return; }
-        addTools(matches);
+        TextView count = text(getString(R.string.all_tools_count, matches.size()), 12, color(R.color.text_secondary), false);
+        count.setPadding(0, 0, 0, dp(12));
+        content.addView(count);
+        if (matches.isEmpty()) {
+            TextView empty = text(getString(R.string.no_results), 14, color(R.color.text_secondary), false);
+            empty.setPadding(0, dp(24), 0, dp(24));
+            content.addView(empty);
+        } else {
+            addTools(matches);
+        }
+        updateNavigation();
     }
 
     private void showSettings() {
         tab = "settings";
         search.setVisibility(View.GONE);
         content.removeAllViews();
-        heading(getString(R.string.settings_title));
-        paragraph(getString(R.string.settings_language));
-        paragraph(getString(R.string.settings_theme));
-        paragraph(getString(R.string.settings_note));
+        sectionTitle(getString(R.string.settings_title));
+        settingRow("🌐", getString(R.string.settings_language), getString(R.string.settings_language_value));
+        settingRow("◐", getString(R.string.settings_theme), getString(R.string.settings_theme_value));
+        settingRow("✦", getString(R.string.settings_about), getString(R.string.settings_about_value));
+        updateNavigation();
+    }
+
+    private void settingRow(String icon, String title, String subtitle) {
+        LinearLayout row = row();
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(14), dp(14), dp(14), dp(14));
+        row.setBackground(cardBackground());
+        TextView glyph = iconTile(icon, color(R.color.accent_soft), color(R.color.primary));
+        row.addView(glyph, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        LinearLayout labels = column();
+        labels.setPadding(dp(12), 0, dp(8), 0);
+        labels.addView(text(title, 14, color(R.color.text_primary), true), params());
+        TextView detail = text(subtitle, 11, color(R.color.text_secondary), false);
+        detail.setPadding(0, dp(4), 0, 0);
+        labels.addView(detail, params());
+        row.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams lp = params();
+        lp.bottomMargin = dp(10);
+        content.addView(row, lp);
     }
 
     private void addTools(List<ToolDefinition> tools) {
         for (ToolDefinition tool : tools) {
-            Button item = new Button(this);
-            item.setAllCaps(false);
-            item.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-            item.setText(tool.titleResId());
-            item.setContentDescription(getString(R.string.open_tool_format, getString(tool.titleResId())));
-            item.setOnClickListener(v -> {
+            LinearLayout card = row();
+            card.setGravity(Gravity.CENTER_VERTICAL);
+            card.setPadding(dp(13), dp(12), dp(13), dp(12));
+            card.setBackground(cardBackground());
+            String glyph = iconFor(tool);
+            TextView icon = iconTile(glyph, color(R.color.accent_soft), color(R.color.primary));
+            card.addView(icon, new LinearLayout.LayoutParams(dp(46), dp(46)));
+            LinearLayout labels = column();
+            labels.setPadding(dp(12), 0, dp(6), 0);
+            labels.addView(text(getString(tool.titleResId()), 14, color(R.color.text_primary), true), params());
+            TextView category = text(getString(tool.categoryResId()), 11, color(R.color.text_secondary), false);
+            category.setPadding(0, dp(4), 0, 0);
+            labels.addView(category, params());
+            card.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView arrow = text("›", 24, color(R.color.text_secondary), false);
+            card.addView(arrow, new LinearLayout.LayoutParams(dp(22), -2));
+            card.setContentDescription(getString(R.string.open_tool_format, getString(tool.titleResId())));
+            card.setFocusable(true);
+            card.setClickable(true);
+            card.setOnClickListener(v -> {
                 content.removeAllViews();
-                heading(getString(tool.titleResId()));
-                paragraph(getString(R.string.tool_coming_soon));
-                action(getString(R.string.back_to_tools), back -> showTools(""));
+                sectionTitle(getString(tool.titleResId()));
+                TextView message = text(getString(R.string.tool_coming_soon), 14, color(R.color.text_secondary), false);
+                message.setPadding(0, dp(8), 0, dp(20));
+                content.addView(message);
+                action(getString(R.string.back_to_tools), ignored -> showTools(""));
             });
-            content.addView(item, params());
+            LinearLayout.LayoutParams lp = params();
+            lp.bottomMargin = dp(9);
+            content.addView(card, lp);
         }
     }
 
-    private void heading(String value) {
-        TextView view = new TextView(this);
-        view.setText(value);
-        view.setTextAppearance(android.R.style.TextAppearance_Material_Headline);
-        view.setPadding(0, dp(12), 0, dp(8));
-        content.addView(view, params());
+    private String iconFor(ToolDefinition tool) {
+        int category = tool.categoryResId();
+        if (category == R.string.category_text) return "✎";
+        if (category == R.string.category_development) return "{ }";
+        if (category == R.string.category_calculation) return "＋";
+        if (category == R.string.category_design) return "◈";
+        if (category == R.string.category_security) return "⌑";
+        return "✦";
     }
 
-    private void paragraph(String value) {
-        TextView view = new TextView(this);
-        view.setText(value);
-        view.setTextAppearance(android.R.style.TextAppearance_Material_Body1);
-        view.setPadding(0, dp(4), 0, dp(12));
-        content.addView(view, params());
+    private void sectionTitle(String value) {
+        TextView heading = text(value, 18, color(R.color.text_primary), true);
+        heading.setPadding(0, dp(8), 0, dp(11));
+        content.addView(heading, params());
     }
 
     private void action(String label, View.OnClickListener listener) {
-        Button button = new Button(this);
-        button.setAllCaps(false);
-        button.setText(label);
+        TextView button = text(label + "  →", 14, color(R.color.primary), true);
+        button.setGravity(Gravity.CENTER);
+        button.setPadding(dp(14), dp(13), dp(14), dp(13));
+        button.setBackground(rounded(color(R.color.accent_soft), dp(14)));
+        button.setFocusable(true);
+        button.setClickable(true);
         button.setOnClickListener(listener);
-        content.addView(button, params());
+        LinearLayout.LayoutParams lp = params();
+        lp.topMargin = dp(4);
+        content.addView(button, lp);
+    }
+
+    private TextView iconTile(String value, int background, int foreground) {
+        TextView icon = text(value, 19, foreground, true);
+        icon.setGravity(Gravity.CENTER);
+        icon.setBackground(rounded(background, dp(14)));
+        return icon;
+    }
+
+    private TextView text(String value, int size, int textColor, boolean bold) {
+        TextView view = new TextView(this);
+        view.setText(value);
+        view.setTextSize(size);
+        view.setTextColor(textColor);
+        if (bold) view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        view.setGravity(Gravity.CENTER_VERTICAL);
+        return view;
+    }
+
+    private LinearLayout column() {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        return layout;
+    }
+
+    private LinearLayout row() {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.HORIZONTAL);
+        return layout;
+    }
+
+    private GradientDrawable rounded(int fill, int radius) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setColor(fill);
+        drawable.setCornerRadius(radius);
+        return drawable;
+    }
+
+    private GradientDrawable cardBackground() {
+        GradientDrawable drawable = rounded(color(R.color.surface_card), dp(17));
+        drawable.setStroke(dp(1), color(R.color.outline));
+        return drawable;
+    }
+
+    private int color(int id) {
+        return getResources().getColor(id);
     }
 
     private LinearLayout.LayoutParams params() {
-        return new LinearLayout.LayoutParams(-1, -2);
+        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void updateNavigation() {
+        setNav(R.id.nav_home, "home", "⌂");
+        setNav(R.id.nav_tools, "tools", "▦");
+        setNav(R.id.nav_settings, "settings", "⚙");
+    }
+
+    private void setNav(int id, String key, String glyph) {
+        TextView item = findViewById(id);
+        boolean active = tab.equals(key);
+        item.setText(glyph + "\n" + getString(id == R.id.nav_home ? R.string.nav_home : id == R.id.nav_tools ? R.string.nav_tools : R.string.nav_settings));
+        item.setTextColor(color(active ? R.color.primary : R.color.text_secondary));
+        item.setTypeface(Typeface.DEFAULT, active ? Typeface.BOLD : Typeface.NORMAL);
+        item.setBackground(active ? rounded(color(R.color.accent_soft), dp(14)) : rounded(Color.TRANSPARENT, dp(14)));
+        item.setContentDescription(item.getText().toString().replace("\n", " "));
     }
 }
