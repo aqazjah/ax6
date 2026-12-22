@@ -15,6 +15,10 @@ public final class ToolScreenRegistry {
         if ("lorem-ipsum".equals(toolId)) return new TextUtilityScreen("lorem-ipsum");
         if ("case-converter".equals(toolId)) return new TextUtilityScreen("case-converter");
         if ("random-number".equals(toolId)) return new TextUtilityScreen("random-number");
+        if ("unit-converter".equals(toolId)) return new UnitConverterScreen();
+        if ("timestamp-converter".equals(toolId)) return new TimestampConverterScreen();
+        if ("color-picker".equals(toolId)) return new ColorPickerScreen();
+        if ("contrast-checker".equals(toolId)) return new ContrastCheckerScreen();
         return null;
     }
 

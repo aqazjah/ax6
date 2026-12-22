@@ -63,4 +63,8 @@ Keep the SVG as the visual source of truth. When the mark changes, update the na
 | Lorem Ipsum | Implemented in PR #12 | 1–8 paragraphs and copy |
 | Case Converter | Implemented in PR #12 | Upper/lower/title/sentence case |
 | Random Number | Implemented in PR #12 | Inclusive integer range |
-| Remaining catalogue | Continue in stacked PRs | Native migration in progress |
+| Unit Converter | Implemented in PR #13 | 8 categories; metric/imperial and binary units |
+| Timestamp Converter | Implemented in PR #13 | Unix seconds/milliseconds, local and ISO formats |
+| Color Picker | Implemented in PR #13 | HEX/RGB/HSL, sliders, preview and copy |
+| Contrast Checker | Implemented in PR #13 | WCAG AA/AAA ratios and preview |
+| Remaining catalogue | Continue in stacked PRs | QR, image and other tools in later PRs |
