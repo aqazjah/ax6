@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">اکس۶ (پیش‌نمایش بومی)</string>
-    <string name="app_tagline">جعبه‌ابزار کوچک هر روز شما</string>
+    <string name="app_name">AX6</string>
+    <string name="app_tagline">ابزارهای رایگان، ساده و کاربردی</string>
     <string name="hero_kicker">جعبه‌ابزار روزمرهٔ شما</string>
     <string name="hero_title">ابزارهای کوچک، کمک‌های بزرگ</string>
     <string name="hero_subtitle">ابزارهای کاربردی، یک‌جا و ساده.</string>
@@ -14,7 +14,7 @@
     <string name="settings_language">زبان برنامه</string>
     <string name="settings_language_value">هماهنگ با زبان سیستم اندروید</string>
     <string name="settings_theme">ظاهر برنامه</string>
-    <string name="settings_theme_value">هماهنگ با حالت روشن یا تاریک سیستم</string>
+    <string name="settings_theme_value">تم تیره با رنگ امضای AX6</string>
     <string name="settings_about">دربارهٔ اکس۶</string>
     <string name="settings_about_value">مجموعه‌ای رو‌به‌رشد از ابزارهای کاربردی</string>
     <string name="settings_note">تنظیمات بیشتر در مراحل بعدی اضافه خواهند شد.</string>
