@@ -30,23 +30,9 @@
       <p class="lead" data-i18n="hub.lead">A thoughtfully selected set of free tools for everyday tasks. Open any tool and get started—no account needed. Your input is processed in your browser.</p>
       <nav class="hero-actions" aria-label="Project links" data-i18n-aria="hub.projectLinks">
         <a class="hero-link" href="https://github.com/aqazjah/ax6" target="_blank" rel="noopener noreferrer" data-i18n="hub.github">GitHub repository ↗</a>
+        <button class="hero-link download-menu-trigger" id="android-download-open" type="button" aria-haspopup="dialog" aria-controls="download-dialog" data-i18n="download.open">Android app ↓</button>
       </nav>
     </header>
-
-    <section class="download-section" aria-labelledby="download-title">
-      <div class="download-copy">
-        <p class="eyebrow" data-i18n="download.eyebrow">AX6 for Android</p>
-        <h2 id="download-title" data-i18n="download.title">Get AX6 on Android</h2>
-        <p data-i18n="download.description">Choose a trusted download source for the Android app.</p>
-      </div>
-      <div class="download-actions">
-        <a class="download-btn download-primary" id="android-github-download" href="https://github.com/aqazjah/ax6/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="download.github">Latest GitHub APK</a>
-        <a class="download-btn" id="android-local-download" href="/downloads/android/ax6.apk" aria-disabled="true" tabindex="-1" data-i18n="download.iran">Iran-hosted APK</a>
-        <button class="download-btn is-disabled" type="button" disabled data-i18n="download.bazaar">Cafe Bazaar</button>
-      </div>
-      <p class="download-status" id="github-download-status" role="status" aria-live="polite" data-i18n="download.githubPending">Checking GitHub release…</p>
-      <p class="download-status" id="local-download-status" role="status" aria-live="polite" data-i18n="download.localPending">Checking Iran-hosted APK…</p>
-    </section>
 
     <div class="search-wrap">
       <label class="sr-only" for="tool-search" data-i18n="hub.search">Search tools</label>
@@ -319,6 +305,21 @@
     </footer>
   </div>
 
+  <div class="download-dialog hidden" id="download-dialog" role="dialog" aria-modal="true" aria-labelledby="download-title" aria-hidden="true">
+    <div class="download-backdrop" data-download-close></div>
+    <section class="download-panel">
+      <button type="button" class="download-close" id="download-close" data-i18n-aria="download.close" aria-label="Close">×</button>
+      <p class="eyebrow" data-i18n="download.eyebrow">AX6 for Android</p>
+      <h2 id="download-title" data-i18n="download.title">Get AX6 on Android</h2>
+      <p class="download-description" data-i18n="download.description">Choose a trusted download source for the Android app.</p>
+      <div class="download-actions">
+        <a class="download-btn download-primary" id="android-github-download" href="https://github.com/aqazjah/ax6/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="download.github">Latest GitHub APK</a>
+        <a class="download-btn" id="android-local-download" href="/downloads/android/ax6.apk" aria-disabled="true" tabindex="-1" data-i18n="download.iran">Iran-hosted APK</a>
+        <button class="download-btn is-disabled" type="button" disabled data-i18n="download.bazaar">Cafe Bazaar</button>
+      </div>
+    </section>
+  </div>
+
   <div class="info-dialog hidden" id="info-dialog" role="dialog" aria-modal="true" aria-labelledby="info-title" aria-hidden="true">
     <div class="info-backdrop"></div>
     <div class="info-panel">
@@ -340,18 +341,39 @@
       "use strict";
       var latestLink = document.getElementById("android-github-download");
       var localLink = document.getElementById("android-local-download");
-      var githubStatus = document.getElementById("github-download-status");
-      var localStatus = document.getElementById("local-download-status");
+      var dialog = document.getElementById("download-dialog");
+      var openButton = document.getElementById("android-download-open");
+      var closeButton = document.getElementById("download-close");
       var latestReleasePage = "https://github.com/aqazjah/ax6/releases/latest";
       var localApkPath = "/downloads/android/ax6.apk";
+      var lastFocus = null;
 
-      function translate(key, fallback) {
-        return window.ax6 && window.ax6.t ? window.ax6.t(key) : fallback;
+      function openDialog() {
+        lastFocus = document.activeElement;
+        dialog.classList.remove("hidden");
+        dialog.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        closeButton.focus();
       }
+
+      function closeDialog() {
+        dialog.classList.add("hidden");
+        dialog.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        if (lastFocus) lastFocus.focus();
+      }
+
+      openButton.addEventListener("click", openDialog);
+      closeButton.addEventListener("click", closeDialog);
+      dialog.addEventListener("click", function (event) {
+        if (event.target.hasAttribute("data-download-close")) closeDialog();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !dialog.classList.contains("hidden")) closeDialog();
+      });
 
       function useReleaseFallback() {
         latestLink.href = latestReleasePage;
-        githubStatus.textContent = translate("download.githubFallback", "No APK asset was found. Open the latest release page instead.");
       }
 
       latestLink.href = latestReleasePage;
@@ -373,7 +395,6 @@
             return;
           }
           latestLink.href = apk.browser_download_url;
-          githubStatus.textContent = translate("download.githubReady", "Latest APK found on GitHub.");
         })
         .catch(useReleaseFallback);
 
@@ -382,15 +403,13 @@
       });
       fetch(localApkPath, { method: "HEAD", cache: "no-store" })
         .then(function (response) {
-          if (!response.ok) throw new Error("Hosted APK is not available yet");
+          if (!response.ok) throw new Error("Hosted APK is not available");
           localLink.removeAttribute("aria-disabled");
           localLink.removeAttribute("tabindex");
-          localStatus.textContent = translate("download.localReady", "The Iran-hosted APK is available.");
         })
         .catch(function () {
           localLink.setAttribute("aria-disabled", "true");
           localLink.setAttribute("tabindex", "-1");
-          localStatus.textContent = translate("download.localUnavailable", "The Iran-hosted APK has not been uploaded yet.");
         });
     })();
   </script>
