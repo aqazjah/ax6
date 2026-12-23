@@ -13,8 +13,12 @@ permissions:
 
 jobs:
   android-build:
-    name: Build, test and package Full and Bazaar
+    name: Build, test and sign Full and Bazaar
     runs-on: ubuntu-latest
+    env:
+      AX6_RELEASE_STORE_PASSWORD: ${{ secrets.AX6_RELEASE_STORE_PASSWORD }}
+      AX6_RELEASE_KEY_ALIAS: ${{ secrets.AX6_RELEASE_KEY_ALIAS }}
+      AX6_RELEASE_KEY_PASSWORD: ${{ secrets.AX6_RELEASE_KEY_PASSWORD }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -33,14 +37,52 @@ jobs:
           test -n "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
-      - name: Assemble debug and release APKs
+      - name: Prepare and validate release signing key
+        env:
+          AX6_RELEASE_KEYSTORE_BASE64: ${{ secrets.AX6_RELEASE_KEYSTORE_BASE64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in AX6_RELEASE_KEYSTORE_BASE64 AX6_RELEASE_STORE_PASSWORD AX6_RELEASE_KEY_ALIAS AX6_RELEASE_KEY_PASSWORD; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Required Android release signing secret is missing: $name"
+              exit 1
+            fi
+          done
+          SIGNING_DIR="$RUNNER_TEMP/ax6-signing"
+          install -d -m 700 "$SIGNING_DIR"
+          printf '%s' "$AX6_RELEASE_KEYSTORE_BASE64" | base64 --decode > "$SIGNING_DIR/release-keystore.p12"
+          chmod 600 "$SIGNING_DIR/release-keystore.p12"
+          if [[ ! -s "$SIGNING_DIR/release-keystore.p12" ]]; then
+            echo "::error::Decoded Android release keystore is empty."
+            exit 1
+          fi
+          keytool -list -keystore "$SIGNING_DIR/release-keystore.p12" -storepass "$AX6_RELEASE_STORE_PASSWORD" -alias "$AX6_RELEASE_KEY_ALIAS" >/dev/null 2>&1 || {
+            echo "::error::Android release keystore validation failed. Check the configured key secrets."
+            exit 1
+          }
+          echo "AX6_RELEASE_STORE_FILE=$SIGNING_DIR/release-keystore.p12" >> "$GITHUB_ENV"
+      - name: Assemble debug and signed release APKs
         working-directory: apps/android
         run: |
           gradle --no-daemon :app:assembleDebug :bazaar:assembleDebug
           gradle --no-daemon :app:assembleRelease :bazaar:assembleRelease
-      - name: Build release App Bundles
+      - name: Build signed release App Bundles
         working-directory: apps/android
         run: gradle --no-daemon :app:bundleRelease :bazaar:bundleRelease
+      - name: Verify release signatures
+        shell: bash
+        run: |
+          set -euo pipefail
+          APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          for apk in apps/android/app/build/outputs/apk/release/*.apk apps/android/bazaar/build/outputs/apk/release/*.apk; do
+            test -f "$apk"
+            "$APKSIGNER" verify --verbose "$apk" >/dev/null
+          done
+          for aab in apps/android/app/build/outputs/bundle/release/*.aab apps/android/bazaar/build/outputs/bundle/release/*.aab; do
+            test -f "$aab"
+            jarsigner -verify -certs "$aab" >/dev/null
+          done
       - name: Run unit tests
         working-directory: apps/android
         run: |
@@ -61,10 +103,10 @@ jobs:
           grep -q '"versionName": "1.1.6"' "$BAZAAR_META"
           grep -q '"versionCode": 116' "$FULL_META"
           grep -q '"versionCode": 116' "$BAZAAR_META"
-      - name: Upload Android build artifacts
+      - name: Upload signed Android build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ax6-1.1.6-unsigned-release-candidates
+          name: ax6-1.1.6-signed-release-candidates
           path: |
             apps/android/app/build/outputs/apk/**/*.apk
             apps/android/app/build/outputs/bundle/**/*.aab
@@ -72,3 +114,7 @@ jobs:
             apps/android/bazaar/build/outputs/bundle/**/*.aab
           if-no-files-found: error
           retention-days: 7
+      - name: Remove temporary signing key
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/ax6-signing"
