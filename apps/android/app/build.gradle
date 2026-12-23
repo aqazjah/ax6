@@ -1,35 +1,53 @@
 plugins { id 'com.android.application' }
-def bazaarApplicationId = project.findProperty('AX6_BAZAAR_APPLICATION_ID') ?: 'ir.ax6.nativeapp.bazaar.debug'
 
 android {
     namespace 'ir.ax6.nativeapp'
     compileSdk 36
     buildFeatures { buildConfig true }
-    flavorDimensions += 'distribution'
-    productFlavors {
-        full {
-            dimension 'distribution'
-            applicationId 'ir.ax6.nativeapp.full.debug'
-            buildConfigField 'boolean', 'BAZAAR_BUILD', 'false'
-        }
-        bazaar {
-            dimension 'distribution'
-            applicationId bazaarApplicationId
-            buildConfigField 'boolean', 'BAZAAR_BUILD', 'true'
-        }
-    }
+
     defaultConfig {
-        applicationId 'ir.ax6.nativeapp.debug'
+        applicationId 'ir.ax6.app'
         minSdk 23
         targetSdk 36
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 116
+        versionName '1.1.6'
+        buildConfigField 'boolean', 'BAZAAR_BUILD', 'false'
     }
+
+    signingConfigs {
+        release {
+            def storePath = System.getenv('AX6_RELEASE_STORE_FILE')
+            def storePass = System.getenv('AX6_RELEASE_STORE_PASSWORD')
+            def keyAliasValue = System.getenv('AX6_RELEASE_KEY_ALIAS')
+            def keyPass = System.getenv('AX6_RELEASE_KEY_PASSWORD')
+            if (storePath && storePass && keyAliasValue && keyPass) {
+                storeFile file(storePath)
+                storePassword storePass
+                keyAlias keyAliasValue
+                keyPassword keyPass
+            }
+        }
+    }
+
+    buildTypes {
+        debug { applicationIdSuffix '.debug' }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            def ready = System.getenv('AX6_RELEASE_STORE_FILE') &&
+                System.getenv('AX6_RELEASE_STORE_PASSWORD') &&
+                System.getenv('AX6_RELEASE_KEY_ALIAS') &&
+                System.getenv('AX6_RELEASE_KEY_PASSWORD')
+            if (ready) signingConfig signingConfigs.release
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
 }
+
 configurations.configureEach {
     exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
     exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'

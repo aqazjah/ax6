@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="vertical">
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -41,6 +41,16 @@
                 android:letterSpacing="0.06"
                 android:paddingStart="4dp"
                 android:paddingEnd="8dp" />
+            <TextView
+                android:id="@+id/bazaar_notice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:text="@string/bazaar_restriction_label"
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp"
+                android:paddingStart="4dp"
+                android:paddingTop="1dp" />
         </LinearLayout>
 
         <EditText
