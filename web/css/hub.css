@@ -558,3 +558,91 @@ body.modal-open {
 [dir="rtl"] .download-actions {
   justify-content: flex-start;
 }
+
+
+/* Compact header navigation and Android download dialog */
+.hero-actions {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.hero-link {
+  cursor: pointer;
+}
+.download-menu-trigger {
+  appearance: none;
+}
+.download-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+.download-dialog.hidden {
+  display: none;
+}
+.download-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+  backdrop-filter: blur(7px);
+}
+.download-panel {
+  position: relative;
+  z-index: 1;
+  width: min(34rem, 100%);
+  padding: 1.6rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+.download-panel h2 {
+  margin: 0 2.5rem 0.45rem 0;
+  font-size: clamp(1.3rem, 4vw, 1.65rem);
+}
+.download-description {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+}
+.download-panel .download-actions {
+  justify-content: stretch;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.download-panel .download-btn {
+  width: 100%;
+}
+.download-close {
+  position: absolute;
+  top: 1rem;
+  inset-inline-end: 1rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+[dir="rtl"] .download-panel {
+  text-align: right;
+}
+@media (max-width: 420px) {
+  .hero-actions {
+    gap: 0.45rem;
+  }
+  .hero-link {
+    min-height: 2.5rem;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.82rem;
+  }
+  .download-panel {
+    padding: 1.25rem;
+  }
+}
