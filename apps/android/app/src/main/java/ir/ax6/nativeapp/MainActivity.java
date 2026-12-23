@@ -62,6 +62,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(state);
         configureSystemBars();
         setContentView(R.layout.activity_main);
+        if (BuildConfig.BAZAAR_BUILD) findViewById(R.id.bazaar_notice).setVisibility(View.VISIBLE);
         applySystemBarInsets();
         content = findViewById(R.id.content_container);
         search = findViewById(R.id.search_input);

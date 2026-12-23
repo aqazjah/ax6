@@ -14,15 +14,6 @@ android {
         buildConfigField 'boolean', 'BAZAAR_BUILD', 'false'
     }
 
-    flavorDimensions += 'distribution'
-    productFlavors {
-        bazaar {
-            dimension 'distribution'
-            applicationId 'ir.ax6.coffebazaar'
-            buildConfigField 'boolean', 'BAZAAR_BUILD', 'true'
-        }
-    }
-
     signingConfigs {
         release {
             def storePath = System.getenv('AX6_RELEASE_STORE_FILE')
@@ -39,19 +30,15 @@ android {
     }
 
     buildTypes {
-        debug {
-            applicationIdSuffix '.debug'
-        }
+        debug { applicationIdSuffix '.debug' }
         release {
             minifyEnabled false
             shrinkResources false
-            def releaseSigningReady = System.getenv('AX6_RELEASE_STORE_FILE') &&
+            def ready = System.getenv('AX6_RELEASE_STORE_FILE') &&
                 System.getenv('AX6_RELEASE_STORE_PASSWORD') &&
                 System.getenv('AX6_RELEASE_KEY_ALIAS') &&
                 System.getenv('AX6_RELEASE_KEY_PASSWORD')
-            if (releaseSigningReady) {
-                signingConfig signingConfigs.release
-            }
+            if (ready) signingConfig signingConfigs.release
         }
     }
 

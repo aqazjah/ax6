@@ -13,53 +13,54 @@ permissions:
 
 jobs:
   android-build:
-    name: Build, test and package Android variants
+    name: Build, test and package Full and Bazaar
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Set up Gradle 8.13
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-
       - name: Install Android SDK packages
         run: |
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
           test -n "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
-
       - name: Assemble debug and release APKs
         working-directory: apps/android
         run: |
-          gradle --no-daemon :app:assembleDebug :app:assembleBazaarDebug
-          gradle --no-daemon :app:assembleRelease :app:assembleBazaarRelease
-
+          gradle --no-daemon :app:assembleDebug :bazaar:assembleDebug
+          gradle --no-daemon :app:assembleRelease :bazaar:assembleRelease
       - name: Build release App Bundles
         working-directory: apps/android
-        run: |
-          gradle --no-daemon :app:bundleRelease :app:bundleBazaarRelease
-
+        run: gradle --no-daemon :app:bundleRelease :bazaar:bundleRelease
       - name: Run unit tests
         working-directory: apps/android
         run: |
-          gradle --no-daemon :app:testDebugUnitTest :app:testBazaarDebugUnitTest
-
+          gradle --no-daemon :app:testDebugUnitTest
+          gradle --no-daemon :bazaar:testDebugUnitTest
       - name: Verify package metadata
         working-directory: apps/android
+        shell: bash
         run: |
-          grep -R "ir.ax6.app" app/build/outputs/apk/release/output-metadata.json
-          grep -R "ir.ax6.coffebazaar" app/build/outputs/apk/bazaar/release/output-metadata.json
-          grep -R '"versionName": "1.1.6"' app/build/outputs/apk
-
+          set -euo pipefail
+          FULL_META="app/build/outputs/apk/release/output-metadata.json"
+          BAZAAR_META="bazaar/build/outputs/apk/release/output-metadata.json"
+          test -f "$FULL_META"
+          test -f "$BAZAAR_META"
+          grep -q '"applicationId": "ir.ax6.app"' "$FULL_META"
+          grep -q '"applicationId": "ir.ax6.coffebazaar"' "$BAZAAR_META"
+          grep -q '"versionName": "1.1.6"' "$FULL_META"
+          grep -q '"versionName": "1.1.6"' "$BAZAAR_META"
+          grep -q '"versionCode": 116' "$FULL_META"
+          grep -q '"versionCode": 116' "$BAZAAR_META"
       - name: Upload Android build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -67,5 +68,7 @@ jobs:
           path: |
             apps/android/app/build/outputs/apk/**/*.apk
             apps/android/app/build/outputs/bundle/**/*.aab
+            apps/android/bazaar/build/outputs/apk/**/*.apk
+            apps/android/bazaar/build/outputs/bundle/**/*.aab
           if-no-files-found: error
           retention-days: 7
