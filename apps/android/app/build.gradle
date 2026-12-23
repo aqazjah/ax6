@@ -45,7 +45,13 @@ android {
         release {
             minifyEnabled false
             shrinkResources false
-            signingConfig signingConfigs.release
+            def releaseSigningReady = System.getenv('AX6_RELEASE_STORE_FILE') &&
+                System.getenv('AX6_RELEASE_STORE_PASSWORD') &&
+                System.getenv('AX6_RELEASE_KEY_ALIAS') &&
+                System.getenv('AX6_RELEASE_KEY_PASSWORD')
+            if (releaseSigningReady) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
