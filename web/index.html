@@ -44,7 +44,8 @@
         <a class="download-btn" id="android-local-download" href="/downloads/android/ax6.apk" aria-disabled="true" tabindex="-1" data-i18n="download.iran">Iran-hosted APK</a>
         <button class="download-btn is-disabled" type="button" disabled data-i18n="download.bazaar">Cafe Bazaar</button>
       </div>
-      <p class="download-status" id="download-status" role="status" aria-live="polite" data-i18n="download.pending">Checking download availability…</p>
+      <p class="download-status" id="github-download-status" role="status" aria-live="polite" data-i18n="download.githubPending">Checking GitHub release…</p>
+      <p class="download-status" id="local-download-status" role="status" aria-live="polite" data-i18n="download.localPending">Checking Iran-hosted APK…</p>
     </section>
 
     <div class="search-wrap">
@@ -339,7 +340,8 @@
       "use strict";
       var latestLink = document.getElementById("android-github-download");
       var localLink = document.getElementById("android-local-download");
-      var status = document.getElementById("download-status");
+      var githubStatus = document.getElementById("github-download-status");
+      var localStatus = document.getElementById("local-download-status");
       var latestReleasePage = "https://github.com/aqazjah/ax6/releases/latest";
       var localApkPath = "/downloads/android/ax6.apk";
 
@@ -349,7 +351,7 @@
 
       function useReleaseFallback() {
         latestLink.href = latestReleasePage;
-        status.textContent = translate("download.githubFallback", "No APK asset was found. Open the latest release page instead.");
+        githubStatus.textContent = translate("download.githubFallback", "No APK asset was found. Open the latest release page instead.");
       }
 
       latestLink.href = latestReleasePage;
@@ -371,7 +373,7 @@
             return;
           }
           latestLink.href = apk.browser_download_url;
-          status.textContent = translate("download.githubReady", "Latest APK found on GitHub.");
+          githubStatus.textContent = translate("download.githubReady", "Latest APK found on GitHub.");
         })
         .catch(useReleaseFallback);
 
@@ -383,11 +385,12 @@
           if (!response.ok) throw new Error("Hosted APK is not available yet");
           localLink.removeAttribute("aria-disabled");
           localLink.removeAttribute("tabindex");
-          status.textContent = translate("download.localReady", "The Iran-hosted APK is available.");
+          localStatus.textContent = translate("download.localReady", "The Iran-hosted APK is available.");
         })
         .catch(function () {
           localLink.setAttribute("aria-disabled", "true");
           localLink.setAttribute("tabindex", "-1");
+          localStatus.textContent = translate("download.localUnavailable", "The Iran-hosted APK has not been uploaded yet.");
         });
     })();
   </script>
