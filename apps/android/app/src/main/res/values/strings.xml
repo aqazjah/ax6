@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AX6</string>
+    <string name="bazaar_restriction_label">نسخه محدود شده کافه بازار</string>
     <string name="app_tagline">Free tools. No fuss.</string>
     <string name="app_description">A practical collection of tools by AX6. Visit ax6.ir and aghazjah.ir for more.</string>
     <string name="app_developer">Developer: آغازجه - صابر گوهردهی</string>
