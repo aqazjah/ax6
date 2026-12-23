@@ -363,7 +363,7 @@
         .then(function (release) {
           var assets = Array.isArray(release.assets) ? release.assets : [];
           var apk = assets.find(function (asset) {
-            return asset && typeof asset.name === "string" && /\\.apk$/i.test(asset.name) &&
+            return asset && typeof asset.name === "string" && /\.apk$/i.test(asset.name) &&
               typeof asset.browser_download_url === "string";
           });
           if (!apk) {
