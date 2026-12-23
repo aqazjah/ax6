@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="title.hub">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/ax6-192.png" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AX6" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="A practical collection of free browser-based tools for everyday tasks, with no account required." />
+  <title>ax6.ir - Free Tools</title>
+  <script>
+    (function(){try{var m=document.cookie.match(/(?:^|; )ax6=([^;]*)/);if(!m)return;var j=JSON.parse(decodeURIComponent(m[1]));var h=document.documentElement;if(j.t==="light")h.setAttribute("data-theme","light");if(j.l==="fa"){h.lang="fa";h.dir="rtl";}}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/hub.css" />
+  <link rel="stylesheet" href="css/prefs.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow" data-i18n="hub.eyebrow">Non-profit · No ads · No analytics</p>
+      <h1 data-i18n="hub.title">ax6.ir Tools</h1>
+      <p class="lead" data-i18n="hub.lead">A thoughtfully selected set of free tools for everyday tasks. Open any tool and get started—no account needed. Your input is processed in your browser.</p>
+    </header>
+
+    <div class="search-wrap">
+      <label class="sr-only" for="tool-search" data-i18n="hub.search">Search tools</label>
+      <input type="search" id="tool-search" data-i18n-placeholder="hub.searchPh" placeholder="Search tools…" autocomplete="off" />
+    </div>
+
+    <div class="filters" id="filters" role="group" aria-label="Filter by category" data-i18n-aria="hub.filterBy">
+      <button type="button" class="filter-btn" data-cat="all" data-i18n="filter.all" aria-pressed="true">All</button>
+      <button type="button" class="filter-btn" data-cat="fav" data-i18n="filter.fav" aria-pressed="false">Favorites</button>
+      <button type="button" class="filter-btn" data-cat="text" data-i18n="filter.text" aria-pressed="false">Text</button>
+      <button type="button" class="filter-btn" data-cat="convert" data-i18n="filter.convert" aria-pressed="false">Convert</button>
+      <button type="button" class="filter-btn" data-cat="calc" data-i18n="filter.calc" aria-pressed="false">Calculate</button>
+      <button type="button" class="filter-btn" data-cat="color" data-i18n="filter.color" aria-pressed="false">Color</button>
+      <button type="button" class="filter-btn" data-cat="image" data-i18n="filter.image" aria-pressed="false">Image</button>
+      <button type="button" class="filter-btn" data-cat="time" data-i18n="filter.time" aria-pressed="false">Time</button>
+      <button type="button" class="filter-btn" data-cat="security" data-i18n="filter.security" aria-pressed="false">Security</button>
+    </div>
+
+    <main class="tool-grid" id="tool-grid">
+      <h2 class="grid-heading hidden" id="fav-heading" data-i18n="hub.favorites">Favorites</h2>
+      <h2 class="grid-heading hidden" id="all-heading" data-i18n="hub.allTools">All tools</h2>
+
+      <article class="tool-card" data-id="monitor-test" data-cat="image" data-keys="monitor test display dead pixel calibration screen تست مانیتور پیکسل">
+        <button type="button" class="fav-btn" data-id="monitor-test" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="monitor-test" data-i18n-tip="tool.monitor-test.tip" data-tip="Explore screen patterns to check your display." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="monitor-test/">
+          <span class="tool-icon" aria-hidden="true">🖥</span>
+          <h2 data-i18n="tool.monitor-test.name">Monitor Test</h2>
+          <p data-i18n="tool.monitor-test.desc">Inspect your monitor or TV with full-screen tests for pixels, color, brightness, and sharpness.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="password-generator" data-cat="security" data-keys="password generator random secure crypto رمز عبور">
+        <button type="button" class="fav-btn" data-id="password-generator" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="password-generator" data-i18n-tip="tool.password-generator.tip" data-tip="Create a password that fits your requirements." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="password-generator/">
+          <span class="tool-icon" aria-hidden="true">🔐</span>
+          <h2 data-i18n="tool.password-generator.name">Password Generator</h2>
+          <p data-i18n="tool.password-generator.desc">Create a random password with your preferred length and character types, then copy it in one click.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="word-counter" data-cat="text" data-keys="word counter character sentence reading time شمارنده واژه">
+        <button type="button" class="fav-btn" data-id="word-counter" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="word-counter" data-i18n-tip="tool.word-counter.tip" data-tip="Get an instant overview of your text." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="word-counter/">
+          <span class="tool-icon" aria-hidden="true">📝</span>
+          <h2 data-i18n="tool.word-counter.name">Word Counter</h2>
+          <p data-i18n="tool.word-counter.desc">Count words, characters, sentences, and paragraphs, with an estimate of reading and speaking time.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="qr-generator" data-cat="image" data-keys="qr code generator barcode url wifi کیوآر">
+        <button type="button" class="fav-btn" data-id="qr-generator" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="qr-generator" data-i18n-tip="tool.qr-generator.tip" data-tip="Make a scannable QR code from text or a link." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="qr-generator/">
+          <span class="tool-icon" aria-hidden="true">▦</span>
+          <h2 data-i18n="tool.qr-generator.name">QR Code Generator</h2>
+          <p data-i18n="tool.qr-generator.desc">Turn a web address or text into a QR code you can preview and download.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="unit-converter" data-cat="convert" data-keys="unit converter length weight temperature volume data تبدیل واحد">
+        <button type="button" class="fav-btn" data-id="unit-converter" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="unit-converter" data-i18n-tip="tool.unit-converter.tip" data-tip="Convert measurements between common units." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="unit-converter/">
+          <span class="tool-icon" aria-hidden="true">📐</span>
+          <h2 data-i18n="tool.unit-converter.name">Unit Converter</h2>
+          <p data-i18n="tool.unit-converter.desc">Convert common units for length, weight, temperature, volume, area, speed, time, and digital storage.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="color-picker" data-cat="color" data-keys="color picker hex rgb hsl palette انتخاب رنگ">
+        <button type="button" class="fav-btn" data-id="color-picker" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="color-picker" data-i18n-tip="tool.color-picker.tip" data-tip="Explore a color and copy its code." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="color-picker/">
+          <span class="tool-icon" aria-hidden="true">🎨</span>
+          <h2 data-i18n="tool.color-picker.name">Color Picker</h2>
+          <p data-i18n="tool.color-picker.desc">Choose a color and copy its HEX, RGB, or HSL value. Explore matching tints and shades.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="json-formatter" data-cat="text" data-keys="json formatter beautify minify validate pretty">
+        <button type="button" class="fav-btn" data-id="json-formatter" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="json-formatter" data-i18n-tip="tool.json-formatter.tip" data-tip="Make JSON easier to read or validate it." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="json-formatter/">
+          <span class="tool-icon" aria-hidden="true">{ }</span>
+          <h2 data-i18n="tool.json-formatter.name">JSON Formatter</h2>
+          <p data-i18n="tool.json-formatter.desc">Format, minify, and validate JSON to make structured data easier to read and share.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="bmi-calculator" data-cat="calc" data-keys="bmi calculator body mass index health weight شاخص توده">
+        <button type="button" class="fav-btn" data-id="bmi-calculator" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="bmi-calculator" data-i18n-tip="tool.bmi-calculator.tip" data-tip="Calculate BMI from height and weight." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="bmi-calculator/">
+          <span class="tool-icon" aria-hidden="true">⚖</span>
+          <h2 data-i18n="tool.bmi-calculator.name">BMI Calculator</h2>
+          <p data-i18n="tool.bmi-calculator.desc">Estimate body mass index using height and weight in metric or imperial units.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="percentage-calculator" data-cat="calc" data-keys="percentage calculator percent of change درصد">
+        <button type="button" class="fav-btn" data-id="percentage-calculator" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="percentage-calculator" data-i18n-tip="tool.percentage-calculator.tip" data-tip="Work through everyday percentage calculations." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="percentage-calculator/">
+          <span class="tool-icon" aria-hidden="true">%</span>
+          <h2 data-i18n="tool.percentage-calculator.name">Percentage Calculator</h2>
+          <p data-i18n="tool.percentage-calculator.desc">Calculate a percentage, find what share one number represents, or compare percentage change.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="age-calculator" data-cat="time" data-keys="age calculator birthday date difference سن تولد">
+        <button type="button" class="fav-btn" data-id="age-calculator" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="age-calculator" data-i18n-tip="tool.age-calculator.tip" data-tip="Calculate an exact age or date difference." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="age-calculator/">
+          <span class="tool-icon" aria-hidden="true">🎂</span>
+          <h2 data-i18n="tool.age-calculator.name">Age Calculator</h2>
+          <p data-i18n="tool.age-calculator.desc">Calculate age in years, months, and days, check the next birthday, or compare two dates.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="tip-calculator" data-cat="calc" data-keys="tip calculator bill split restaurant gratuity انعام">
+        <button type="button" class="fav-btn" data-id="tip-calculator" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="tip-calculator" data-i18n-tip="tool.tip-calculator.tip" data-tip="Work out the tip and split the bill." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="tip-calculator/">
+          <span class="tool-icon" aria-hidden="true">🍽</span>
+          <h2 data-i18n="tool.tip-calculator.name">Tip Calculator</h2>
+          <p data-i18n="tool.tip-calculator.desc">Calculate a tip, add it to the bill, and split the total evenly between people.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="base64" data-cat="convert" data-keys="base64 encode decode file text">
+        <button type="button" class="fav-btn" data-id="base64" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="base64" data-i18n-tip="tool.base64.tip" data-tip="Encode or decode Base64 data." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="base64/">
+          <span class="tool-icon" aria-hidden="true">⇄</span>
+          <h2 data-i18n="tool.base64.name">Base64 Encode / Decode</h2>
+          <p data-i18n="tool.base64.desc">Encode text or a local file as Base64, or decode a Base64 string back into text.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="uuid-generator" data-cat="security" data-keys="uuid guid generator v4 random id">
+        <button type="button" class="fav-btn" data-id="uuid-generator" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="uuid-generator" data-i18n-tip="tool.uuid-generator.tip" data-tip="Generate random UUID v4 identifiers." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="uuid-generator/">
+          <span class="tool-icon" aria-hidden="true">🆔</span>
+          <h2 data-i18n="tool.uuid-generator.name">UUID Generator</h2>
+          <p data-i18n="tool.uuid-generator.desc">Generate one or more random UUID version 4 identifiers and copy them individually or together.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="case-converter" data-cat="text" data-keys="case converter uppercase lowercase camel snake kebab حروف">
+        <button type="button" class="fav-btn" data-id="case-converter" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="case-converter" data-i18n-tip="tool.case-converter.tip" data-tip="Switch text between common letter and naming styles." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="case-converter/">
+          <span class="tool-icon" aria-hidden="true">Aa</span>
+          <h2 data-i18n="tool.case-converter.name">Case Converter</h2>
+          <p data-i18n="tool.case-converter.desc">Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case, and more.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="url-encoder" data-cat="convert" data-keys="url encoder decoder encodeURIComponent percent">
+        <button type="button" class="fav-btn" data-id="url-encoder" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="url-encoder" data-i18n-tip="tool.url-encoder.tip" data-tip="Encode or decode a URL or one of its values." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="url-encoder/">
+          <span class="tool-icon" aria-hidden="true">🔗</span>
+          <h2 data-i18n="tool.url-encoder.name">URL Encoder / Decoder</h2>
+          <p data-i18n="tool.url-encoder.desc">Encode or decode URL text and query values, with separate modes for a component or a full URI.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="timestamp-converter" data-cat="time" data-keys="unix timestamp epoch iso date converter یونیکس">
+        <button type="button" class="fav-btn" data-id="timestamp-converter" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="timestamp-converter" data-i18n-tip="tool.timestamp-converter.tip" data-tip="Convert timestamps and readable dates." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="timestamp-converter/">
+          <span class="tool-icon" aria-hidden="true">⏱</span>
+          <h2 data-i18n="tool.timestamp-converter.name">Timestamp Converter</h2>
+          <p data-i18n="tool.timestamp-converter.desc">Convert Unix timestamps to readable dates and back, with support for seconds, milliseconds, and ISO 8601.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="image-resizer" data-cat="image" data-keys="image resizer compressor jpeg png webp تصویر">
+        <button type="button" class="fav-btn" data-id="image-resizer" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="image-resizer" data-i18n-tip="tool.image-resizer.tip" data-tip="Resize or compress an image before saving it." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="image-resizer/">
+          <span class="tool-icon" aria-hidden="true">🖼</span>
+          <h2 data-i18n="tool.image-resizer.name">Image Resizer</h2>
+          <p data-i18n="tool.image-resizer.desc">Resize an image, adjust its quality, and export it as JPEG, PNG, or WebP.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="hash-generator" data-cat="security" data-keys="hash sha256 md5 sha1 checksum file هش">
+        <button type="button" class="fav-btn" data-id="hash-generator" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="hash-generator" data-i18n-tip="tool.hash-generator.tip" data-tip="Generate a hash for text or a file." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="hash-generator/">
+          <span class="tool-icon" aria-hidden="true">#</span>
+          <h2 data-i18n="tool.hash-generator.name">Hash Generator</h2>
+          <p data-i18n="tool.hash-generator.desc">Generate SHA-1, SHA-256, SHA-384, SHA-512, or MD5 hashes from text or a local file.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="lorem-ipsum" data-cat="text" data-keys="lorem ipsum dummy placeholder text generator لورم">
+        <button type="button" class="fav-btn" data-id="lorem-ipsum" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="lorem-ipsum" data-i18n-tip="tool.lorem-ipsum.tip" data-tip="Create placeholder text for a design or draft." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="lorem-ipsum/">
+          <span class="tool-icon" aria-hidden="true">¶</span>
+          <h2 data-i18n="tool.lorem-ipsum.name">Lorem Ipsum</h2>
+          <p data-i18n="tool.lorem-ipsum.desc">Generate placeholder words, sentences, or paragraphs for layouts, mockups, and drafts.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="contrast-checker" data-cat="color" data-keys="contrast checker wcag accessibility aa aaa کنتراست">
+        <button type="button" class="fav-btn" data-id="contrast-checker" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="contrast-checker" data-i18n-tip="tool.contrast-checker.tip" data-tip="Check whether your color combination is easy to read." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="contrast-checker/">
+          <span class="tool-icon" aria-hidden="true">◑</span>
+          <h2 data-i18n="tool.contrast-checker.name">Contrast Checker</h2>
+          <p data-i18n="tool.contrast-checker.desc">Measure the contrast between text and background colors against WCAG AA and AAA guidelines.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="random-number" data-cat="calc" data-keys="random number generator dice integer decimal تصادفی">
+        <button type="button" class="fav-btn" data-id="random-number" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="random-number" data-i18n-tip="tool.random-number.tip" data-tip="Generate random numbers within a range." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="random-number/">
+          <span class="tool-icon" aria-hidden="true">🎲</span>
+          <h2 data-i18n="tool.random-number.name">Random Number</h2>
+          <p data-i18n="tool.random-number.desc">Generate one or more random integers or decimals, with options for unique or repeated values.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+
+      <article class="tool-card" data-id="timer" data-cat="time" data-keys="timer stopwatch countdown pomodoro laps تایمر کرنومتر">
+        <button type="button" class="fav-btn" data-id="timer" aria-pressed="false" data-i18n-aria="fav.add">★</button>
+        <button type="button" class="info-btn" data-id="timer" data-i18n-tip="tool.timer.tip" data-tip="Count down or measure elapsed time." data-i18n-aria="info.about">i</button>
+        <a class="tool-card-main" href="timer/">
+          <span class="tool-icon" aria-hidden="true">⏲</span>
+          <h2 data-i18n="tool.timer.name">Timer &amp; Stopwatch</h2>
+          <p data-i18n="tool.timer.desc">Set a countdown with an alert, or use the stopwatch to track elapsed time and laps.</p>
+          <span class="tool-link" data-i18n="hub.open">Open tool →</span>
+        </a>
+      </article>
+    </main>
+
+    <p class="empty hidden" id="empty" data-i18n="hub.empty">No tools match that search.</p>
+
+    <footer class="footer">
+      <p data-i18n="hub.footer">© ax6.ir - free tools for everyone</p>
+    </footer>
+  </div>
+
+  <div class="info-dialog hidden" id="info-dialog" role="dialog" aria-modal="true" aria-labelledby="info-title" aria-hidden="true">
+    <div class="info-backdrop"></div>
+    <div class="info-panel">
+      <button type="button" class="info-close" id="info-close" data-i18n-aria="info.close" aria-label="Close">×</button>
+      <h2 id="info-title"></h2>
+      <div id="info-body"></div>
+    </div>
+  </div>
+
+  <style>
+    .sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0; }
+    .hidden { display:none !important; }
+  </style>
+  <script src="js/i18n.js"></script>
+  <script src="js/prefs.js"></script>
+  <script src="js/hub.js"></script>
+</body>
+</html>

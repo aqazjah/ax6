@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AX6</string>
+    <string name="app_tagline">ابزارهای رایگان، ساده و کاربردی</string>
+    <string name="app_description">مجموعه‌ای از ابزارهای کاربردی AX6. برای اطلاعات بیشتر به ax6.ir و aghazjah.ir سر بزنید.</string>
+    <string name="app_developer">توسعه‌دهنده: آغازجه - صابر گوهردهی</string>
+    <string name="hero_kicker">جعبه‌ابزار روزمرهٔ شما</string>
+    <string name="hero_title">ابزارهای کوچک، کمک‌های بزرگ</string>
+    <string name="hero_subtitle">ابزارهای کاربردی، یک‌جا و ساده.</string>
+    <string name="home_title">به اکس۶ خوش آمدید</string>
+    <string name="home_subtitle">نسخهٔ بومی ابزارهای کاربردی؛ ابزارها به‌تدریج اضافه می‌شوند.</string>
+    <string name="browse_tools">مشاهدهٔ همهٔ ابزارها</string>
+    <string name="featured_tools">ابزارهای پرکاربرد</string>
+    <string name="tools_title">همهٔ ابزارها</string>
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_language">زبان برنامه</string>
+    <string name="settings_language_value">هماهنگ با زبان سیستم اندروید</string>
+    <string name="settings_theme">ظاهر برنامه</string>
+    <string name="settings_theme_value">تم تیره با رنگ امضای AX6</string>
+    <string name="settings_about">دربارهٔ اکس۶</string>
+    <string name="settings_about_value">مجموعه‌ای رو‌به‌رشد از ابزارهای کاربردی</string>
+    <string name="settings_note">تنظیمات بیشتر در مراحل بعدی اضافه خواهند شد.</string>
+    <string name="search_hint">جست‌وجوی ابزار...</string>
+    <string name="no_results">ابزاری پیدا نشد.</string>
+    <string name="tool_coming_soon">این ابزار در فهرست نسخهٔ بومی قرار دارد و در به‌روزرسانی‌های بعدی تکمیل می‌شود.</string>
+    <string name="back_to_tools">بازگشت به ابزارها</string>
+    <string name="open_tool_format">باز کردن %1$s</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_tools">ابزارها</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="all_tools_count">%1$d ابزار در جعبه‌ابزار شما</string>
+    <string name="category_text">متن</string>
+    <string name="category_development">توسعه</string>
+    <string name="category_calculation">محاسبات</string>
+    <string name="category_design">طراحی</string>
+    <string name="category_security">امنیت</string>
+    <string name="category_utility">کاربردی</string>
+    <string name="tool_monitor_test">آزمایشگر نمایشگر</string>
+    <string name="tool_password_generator">تولید رمز عبور</string>
+    <string name="tool_word_counter">شمارش کلمات</string>
+    <string name="tool_qr_generator">تولید کد QR</string>
+    <string name="tool_unit_converter">تبدیل واحد</string>
+    <string name="tool_color_picker">انتخاب‌گر رنگ</string>
+    <string name="tool_json_formatter">قالب‌بندی JSON</string>
+    <string name="tool_bmi_calculator">محاسبه شاخص توده بدنی</string>
+    <string name="tool_percentage_calculator">محاسبه درصد</string>
+    <string name="tool_age_calculator">محاسبه سن</string>
+    <string name="tool_tip_calculator">محاسبه انعام</string>
+    <string name="tool_base64">رمزگذاری و رمزگشایی Base64</string>
+    <string name="tool_uuid_generator">تولید UUID</string>
+    <string name="tool_case_converter">تبدیل حروف</string>
+    <string name="tool_url_encoder">رمزگذاری و رمزگشایی URL</string>
+    <string name="tool_timestamp_converter">تبدیل زمان‌نگار</string>
+    <string name="tool_image_resizer">تغییر اندازه تصویر</string>
+    <string name="tool_hash_generator">تولید هش</string>
+    <string name="tool_lorem_ipsum">متن نمونه</string>
+    <string name="tool_contrast_checker">بررسی کنتراست</string>
+    <string name="tool_random_number">عدد تصادفی</string>
+    <string name="tool_timer_stopwatch">زمان‌سنج و کرنومتر</string>
+
+
+    <string name="word_counter_description">متن را در کادر زیر بنویسید یا جای‌گذاری کنید. شمارش فوراً و فقط روی دستگاه انجام می‌شود.</string>
+    <string name="word_counter_input_hint">نوشتن یا جای‌گذاری متن...</string>
+    <string name="word_counter_stats">آمار متن</string>
+    <string name="word_counter_words">کلمه</string>
+    <string name="word_counter_characters">نویسه</string>
+    <string name="word_counter_no_spaces">بدون فاصله</string>
+    <string name="word_counter_paragraphs">پاراگراف</string>
+    <string name="word_counter_reading_time">زمان تقریبی مطالعه: %1$d دقیقه</string>
+
+
+    <string name="password_generator_description">یک رمز قوی روی همین دستگاه بسازید. اطلاعاتی به سرور ارسال یا توسط AX6 ذخیره نمی‌شود.</string>
+    <string name="password_generator_length">طول رمز عبور</string>
+    <string name="password_generator_lowercase">حروف کوچک انگلیسی (a–z)</string>
+    <string name="password_generator_uppercase">حروف بزرگ انگلیسی (A–Z)</string>
+    <string name="password_generator_numbers">اعداد (0–9)</string>
+    <string name="password_generator_symbols">نمادها (!@#$…)</string>
+    <string name="password_generator_generate">ساخت رمز جدید</string>
+    <string name="password_generator_copy">کپی رمز عبور</string>
+    <string name="password_generator_copied">رمز عبور کپی شد</string>
+    <string name="password_generator_select_options">حداقل یک گروه نویسه را انتخاب کنید</string>
+
+    <string name="calculator_description">محاسبات به‌صورت محلی روی همین دستگاه انجام می‌شوند.</string>
+    <string name="calculator_height_cm">قد (سانتی‌متر)</string>
+    <string name="calculator_weight_kg">وزن (کیلوگرم)</string>
+    <string name="calculator_percentage">درصد (%)</string>
+    <string name="calculator_value">مقدار</string>
+    <string name="calculator_bill_amount">مبلغ صورت‌حساب</string>
+    <string name="calculator_tip_percent">درصد انعام</string>
+    <string name="calculator_people">تعداد افراد</string>
+    <string name="calculator_calculate">محاسبه</string>
+    <string name="calculator_result">نتیجه</string>
+    <string name="calculator_invalid_input">لطفاً مقادیر معتبر وارد کنید.</string>
+    <string name="calculator_bmi_value">شاخص توده بدنی: %1$s</string>
+    <string name="calculator_bmi_underweight">کمبود وزن</string>
+    <string name="calculator_bmi_normal">محدودهٔ طبیعی</string>
+    <string name="calculator_bmi_overweight">اضافه‌وزن</string>
+    <string name="calculator_bmi_obese">محدودهٔ چاقی</string>
+    <string name="calculator_percentage_result">%1$s درصدِ %2$s = %3$s</string>
+    <string name="calculator_tip_result">انعام: %1$s
+مجموع: %2$s
+سهم هر نفر: %3$s</string>
+    <string name="calculator_select_birth_date">انتخاب تاریخ تولد</string>
+    <string name="calculator_birth_date">تاریخ تولد: %1$s</string>
+    <string name="calculator_age_result">%1$d سال، %2$d ماه و %3$d روز</string>
+    <string name="calculator_age_future">تاریخ تولد نمی‌تواند در آینده باشد.</string>
+
+    <string name="text_utility_description">این ابزار به‌صورت محلی روی دستگاه شما اجرا می‌شود.</string>
+    <string name="text_utility_generate">تولید</string>
+    <string name="text_utility_copy">کپی</string>
+    <string name="text_utility_copied">در کلیپ‌بورد کپی شد</string>
+    <string name="text_utility_output">خروجی</string>
+    <string name="uuid_generate">تولید UUID</string>
+    <string name="lorem_paragraphs">تعداد پاراگراف‌ها</string>
+    <string name="case_input_hint">متن را برای تبدیل وارد کنید...</string>
+    <string name="case_uppercase">حروف بزرگ</string>
+    <string name="case_lowercase">حروف کوچک</string>
+    <string name="case_title">حروف آغازین بزرگ</string>
+    <string name="case_sentence">حالت جمله</string>
+    <string name="random_minimum">حداقل</string>
+    <string name="random_maximum">حداکثر</string>
+    <string name="random_invalid_range">حداقل نباید از حداکثر بیشتر باشد.</string>
+
+    <string name="unit_description">تبدیل مقدارها بین واحدهای رایج اندازه‌گیری.</string><string name="unit_category">دسته‌بندی</string><string name="unit_from">از واحد</string><string name="unit_to">به واحد</string><string name="unit_length">طول</string><string name="unit_weight">وزن</string><string name="unit_temperature">دما</string><string name="unit_volume">حجم</string><string name="unit_area">مساحت</string><string name="unit_speed">سرعت</string><string name="unit_time">زمان</string><string name="unit_data">داده</string><string name="unit_swap">جابه‌جایی</string><string name="unit_copy">کپی نتیجه</string>
+    <string name="timestamp_description">تبدیل محلی زمان‌نگار یونیکس و قالب‌های تاریخ.</string><string name="timestamp_unix">زمان‌نگار یونیکس</string><string name="timestamp_milliseconds">میلی‌ثانیه</string><string name="timestamp_local">تاریخ و زمان محلی</string><string name="timestamp_iso">قالب ISO 8601 (UTC)</string><string name="timestamp_now">استفاده از زمان فعلی</string><string name="timestamp_copy_unix">کپی یونیکس</string><string name="timestamp_copy_iso">کپی ISO</string><string name="timestamp_invalid">زمان‌نگار یا تاریخ نامعتبر است.</string>
+    <string name="color_description">رنگ را انتخاب کنید، مقادیرش را ببینید و قالب‌ها را کپی کنید.</string><string name="color_hex">رنگ HEX</string><string name="color_rgb">RGB</string><string name="color_hsl">HSL</string><string name="color_apply">اعمال رنگ</string><string name="color_copy_hex">کپی HEX</string><string name="color_copy_rgb">کپی RGB</string><string name="color_copy_hsl">کپی HSL</string><string name="color_invalid">یک رنگ HEX معتبر ۳ یا ۶ رقمی وارد کنید.</string>
+    <string name="contrast_description">کنتراست متن و پس‌زمینه را با معیارهای WCAG بررسی کنید.</string><string name="contrast_foreground">رنگ متن (HEX)</string><string name="contrast_background">رنگ پس‌زمینه (HEX)</string><string name="contrast_check">بررسی کنتراست</string><string name="contrast_swap">جابه‌جایی رنگ‌ها</string><string name="contrast_ratio">نسبت کنتراست: %1$s : 1</string><string name="contrast_aa_normal">AA متن معمولی (4.5:1)</string><string name="contrast_aa_large">AA متن بزرگ (3:1)</string><string name="contrast_aaa_normal">AAA متن معمولی (7:1)</string><string name="contrast_aaa_large">AAA متن بزرگ (4.5:1)</string><string name="contrast_pass">قبول</string><string name="contrast_fail">رد</string>
+    <string name="json_description">قالب‌بندی، فشرده‌سازی و اعتبارسنجی JSON به‌صورت محلی.</string><string name="json_input_hint">JSON را اینجا وارد کنید...</string><string name="json_format">قالب‌بندی</string><string name="json_minify">فشرده‌سازی</string><string name="json_validate">اعتبارسنجی</string><string name="json_valid">JSON معتبر است (%1$s).</string><string name="json_formatted">JSON قالب‌بندی شد.</string><string name="json_minified_done">JSON فشرده شد.</string><string name="json_copy">کپی</string>
+    <string name="encoding_description">کدگذاری و بازکدگذاری تبدیل‌های برگشت‌پذیر متن هستند، نه رمزنگاری.</string><string name="encoding_input">متن ورودی</string><string name="encoding_output">خروجی</string><string name="encoding_encode">کدگذاری</string><string name="encoding_decode">بازکدگذاری</string><string name="encoding_swap">جابه‌جایی</string><string name="encoding_copy">کپی خروجی</string><string name="encoding_url_safe">Base64 سازگار با URL</string><string name="encoding_uri_mode">حفظ نویسه‌های رزروشدهٔ URI</string><string name="encoding_space_plus">تبدیل فاصله به علامت +</string><string name="encoding_invalid">ورودی قابل بازکدگذاری نیست.</string>
+    <string name="hash_description">تولید چکیده‌های یک‌طرفهٔ رایج از متن. هش، رمزنگاری نیست.</string><string name="hash_generate">تولید هش‌ها</string><string name="hash_copy">کپی</string><string name="hash_empty">برای تولید هش، متن وارد کنید.</string>
+    <string name="timer_description">زمان‌سنج شمارش معکوس و کرنومتر با ثبت دورها.</string>
+    <string name="timer_mode">زمان‌سنج</string><string name="stopwatch_mode">کرنومتر</string>
+    <string name="timer_minutes">دقیقه</string><string name="timer_seconds">ثانیه</string>
+    <string name="timer_start">شروع</string><string name="timer_pause">مکث</string><string name="timer_reset">بازنشانی</string><string name="timer_lap">دور</string>
+    <string name="timer_finished">زمان به پایان رسید.</string>
+    <string name="monitor_description">پیکسل‌ها، رنگ‌ها، گرادیان و وضوح نمایشگر را بررسی کنید. روشنایی را افزایش دهید و پنل را با دقت ببینید.</string>
+    <string name="monitor_previous">قبلی</string><string name="monitor_next">بعدی</string>
+    <string name="monitor_test_pattern">الگوی تست</string><string name="monitor_defective_pixels">پیکسل معیوب</string>
+    <string name="monitor_uniformity">یکنواختی</string><string name="monitor_color_distances">فاصلهٔ رنگ‌ها</string>
+    <string name="monitor_gradients">گرادیان</string><string name="monitor_sharpness">وضوح</string>
+    <string name="monitor_viewing_angle">زاویهٔ دید</string><string name="monitor_gamma">گاما</string><string name="monitor_response_time">زمان پاسخ‌گویی</string>
+    <string name="qr_description">از متن یا نشانی وب کد QR بسازید. همه‌چیز روی دستگاه می‌ماند.</string>
+    <string name="qr_input">متن یا نشانی اینترنتی</string><string name="qr_error_correction">تصحیح خطا</string><string name="qr_module_size">اندازهٔ ماژول</string>
+    <string name="qr_generate">تولید QR</string><string name="qr_save">ذخیره PNG</string><string name="qr_saved">تصویر QR ذخیره شد.</string><string name="qr_invalid">ابتدا متن یا نشانی وارد کنید.</string><string name="qr_too_long">محتوا برای کد QR بیش از حد طولانی است.</string>
+    <string name="image_description">اندازهٔ تصویر را تغییر دهید و با فرمت JPEG، PNG یا WebP ذخیره کنید.</string>
+    <string name="image_choose">انتخاب تصویر</string><string name="image_width">عرض (پیکسل)</string><string name="image_height">ارتفاع (پیکسل)</string>
+    <string name="image_keep_ratio">حفظ نسبت تصویر</string><string name="image_format">فرمت خروجی</string><string name="image_quality">کیفیت</string>
+    <string name="image_resize">تغییر اندازه</string><string name="image_save">ذخیره تصویر</string><string name="image_choose_first">ابتدا یک تصویر انتخاب کنید.</string><string name="image_invalid_size">ابعاد معتبر بین ۱ تا ۸۱۹۲ پیکسل وارد کنید.</string><string name="image_saved">تصویر تغییر اندازه‌یافته ذخیره شد.</string><string name="image_load_failed">باز کردن تصویر ممکن نبود.</string>
+    <string name="encoding_choose_file">انتخاب فایل برای کدگذاری</string><string name="encoding_file_encoded">فایل کدگذاری شد (%1$d بایت).</string>
+    <string name="hash_choose_file">انتخاب فایل برای هش</string><string name="hash_file_loaded">فایل بارگذاری شد (%1$d بایت).</string>
+    <string name="search_open">باز کردن جست‌وجو</string>
+    <string name="search_close">بستن جست‌وجو</string>
+    <string name="language_system">زبان سیستم</string>
+    <string name="language_english">English</string>
+    <string name="language_persian">فارسی</string>
+    <string name="theme_system">پیروی از سیستم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
+</resources>

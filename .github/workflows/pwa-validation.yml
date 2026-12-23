@@ -1,0 +1,42 @@
+name: PWA validation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "web/**"
+      - "scripts/check-pwa.mjs"
+      - ".github/workflows/pwa-validation.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "web/**"
+      - "scripts/check-pwa.mjs"
+      - ".github/workflows/pwa-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check web/js/pwa.js
+          node --check web/sw.js
+          node --check web/js/i18n.js
+          node --check web/monitor-test/js/i18n.js
+          node --check web/monitor-test/js/lang.js
+      - name: Validate PWA manifest and offline asset list
+        run: node scripts/check-pwa.mjs
+      - name: Validate bilingual copy and page metadata
+        run: node scripts/check-copy.mjs

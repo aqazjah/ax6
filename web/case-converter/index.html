@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="title.case-converter">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function(){try{var m=document.cookie.match(/(?:^|; )ax6=([^;]*)/);if(!m)return;var j=JSON.parse(decodeURIComponent(m[1]));var h=document.documentElement;if(j.t==="light")h.setAttribute("data-theme","light");if(j.l==="fa"){h.lang="fa";h.dir="rtl";}}catch(e){}})();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../icons/ax6-192.png" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AX6" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case, and more." />
+  <title>Case Converter - ax6.ir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tool.css" />
+  <link rel="stylesheet" href="../css/prefs.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="page wide">
+    <header class="topbar">
+      <a class="back-link" href="../" data-i18n="nav.back">← All tools</a>
+      <h1 data-i18n="tool.case-converter.name">Case Converter</h1>
+      <p class="subtitle" data-i18n="tool.case-converter.sub">Choose a text style and convert your content instantly.</p>
+    </header>
+    <main class="card stack">
+      <label class="sr-only" for="text" data-i18n="case.text">Text</label>
+      <textarea id="text" data-i18n-placeholder="case.ph" placeholder="Type or paste text…"></textarea>
+      <div class="row" id="actions"></div>
+      <div class="row">
+        <button type="button" class="btn btn-primary" id="btn-copy" data-i18n="common.copy">Copy</button>
+      </div>
+      <p class="hint" id="hint" role="status"></p>
+    </main>
+  </div>
+    <script src="../js/i18n.js"></script>
+  <script src="../js/prefs.js"></script>
+  <script src="../js/tool-common.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

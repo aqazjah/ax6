@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="title.qr-generator">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function(){try{var m=document.cookie.match(/(?:^|; )ax6=([^;]*)/);if(!m)return;var j=JSON.parse(decodeURIComponent(m[1]));var h=document.documentElement;if(j.t==="light")h.setAttribute("data-theme","light");if(j.l==="fa"){h.lang="fa";h.dir="rtl";}}catch(e){}})();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../icons/ax6-192.png" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AX6" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="Turn a web address or text into a QR code you can preview and download." />
+  <title>QR Code Generator - ax6.ir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tool.css" />
+  <link rel="stylesheet" href="../css/prefs.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="page">
+    <header class="topbar">
+      <a class="back-link" href="../" data-i18n="nav.back">← All tools</a>
+      <h1 data-i18n="tool.qr-generator.name">QR Code Generator</h1>
+      <p class="subtitle" data-i18n="tool.qr-generator.sub">Create a QR code from a link or any text, right in your browser.</p>
+    </header>
+    <main class="card stack">
+      <div class="field">
+        <label for="text" data-i18n="qr.label">Text or URL</label>
+        <textarea id="text" placeholder="https://ax6.ir">https://ax6.ir</textarea>
+      </div>
+      <div class="row-split">
+        <div class="field">
+          <label for="ecc" data-i18n="qr.ecc">Error correction</label>
+          <select id="ecc">
+            <option value="L">L - ~7%</option>
+            <option value="M" selected>M - ~15%</option>
+            <option value="Q">Q - ~25%</option>
+            <option value="H">H - ~30%</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="scale" data-i18n="qr.scale">Module size</label><span class="field-value" id="scale-val">8 px</span></div>
+          <input type="range" id="scale" min="4" max="16" value="8" />
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="canvas" width="232" height="232" data-i18n-aria="qr.canvas" aria-label="QR code"></canvas>
+      </div>
+      <p class="center muted" id="meta"></p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-download" data-i18n="qr.download">Download PNG</button>
+      <p class="hint" id="hint" role="status"></p>
+    </main>
+  </div>
+    <script src="../js/i18n.js"></script>
+  <script src="../js/prefs.js"></script>
+  <script src="../js/tool-common.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="title.contrast-checker">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function(){try{var m=document.cookie.match(/(?:^|; )ax6=([^;]*)/);if(!m)return;var j=JSON.parse(decodeURIComponent(m[1]));var h=document.documentElement;if(j.t==="light")h.setAttribute("data-theme","light");if(j.l==="fa"){h.lang="fa";h.dir="rtl";}}catch(e){}})();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../icons/ax6-192.png" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AX6" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="Measure the contrast between text and background colors against WCAG AA and AAA guidelines." />
+  <title>Contrast Checker - ax6.ir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tool.css" />
+  <link rel="stylesheet" href="../css/prefs.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="page">
+    <header class="topbar">
+      <a class="back-link" href="../" data-i18n="nav.back">← All tools</a>
+      <h1 data-i18n="tool.contrast-checker.name">Contrast Checker</h1>
+      <p class="subtitle" data-i18n="tool.contrast-checker.sub">Preview two colors and check their contrast against accessibility guidelines.</p>
+    </header>
+    <main class="card stack">
+      <div class="row-split">
+        <div class="field">
+          <label for="fg" data-i18n="cc.fg">Foreground</label>
+          <div class="row">
+            <input type="color" id="fg-color" value="#eef2f7" />
+            <input type="text" id="fg" class="mono" value="#eef2f7" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="bg" data-i18n="cc.bg">Background</label>
+          <div class="row">
+            <input type="color" id="bg-color" value="#0b0f14" />
+            <input type="text" id="bg" class="mono" value="#0b0f14" />
+          </div>
+        </div>
+      </div>
+      <div id="sample" style="padding:1.25rem;border-radius:12px;border:1px solid var(--border)">
+        <p style="margin:0 0 0.4rem;font-size:1.35rem;font-weight:600" data-i18n="cc.large">Large sample text</p>
+        <p style="margin:0;font-size:1rem" data-i18n="cc.normal">Normal body text for contrast preview.</p>
+      </div>
+      <div class="result-num" id="ratio">-</div>
+      <table class="table">
+        <thead><tr><th data-i18n="cc.level">Level</th><th data-i18n="cc.normalCol">Normal</th><th data-i18n="cc.largeCol">Large</th></tr></thead>
+        <tbody>
+          <tr><td>AA</td><td id="aa-n"></td><td id="aa-l"></td></tr>
+          <tr><td>AAA</td><td id="aaa-n"></td><td id="aaa-l"></td></tr>
+        </tbody>
+      </table>
+      <button type="button" class="btn btn-ghost" id="btn-swap" data-i18n="cc.swap">Swap colors</button>
+    </main>
+  </div>
+    <script src="../js/i18n.js"></script>
+  <script src="../js/prefs.js"></script>
+  <script src="../js/tool-common.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

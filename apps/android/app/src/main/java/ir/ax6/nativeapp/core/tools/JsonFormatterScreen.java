@@ -1,0 +1,13 @@
+package ir.ax6.nativeapp.core.tools;
+import android.content.*;import android.view.*;import android.widget.*;import ir.ax6.nativeapp.R;
+public final class JsonFormatterScreen implements ToolScreen{
+ private EditText input;private Spinner indent;private TextView status;
+ public View createContent(Context c){LinearLayout root=new LinearLayout(c);root.setOrientation(1);status=new TextView(c);status.setTextColor(c.getResources().getColor(R.color.text_secondary));
+ TextView intro=new TextView(c);intro.setText(R.string.json_description);root.addView(intro,lp());
+ input=new EditText(c);input.setHint(R.string.json_input_hint);input.setMinLines(8);input.setGravity(Gravity.TOP|Gravity.START);input.setTypeface(android.graphics.Typeface.MONOSPACE);input.setTextColor(c.getResources().getColor(R.color.text_primary));input.setBackgroundResource(R.drawable.bg_search);root.addView(input,top(c,8));
+ indent=new Spinner(c);String[] opts={"2 spaces","4 spaces","Tab"};ArrayAdapter<String>a=new ArrayAdapter<>(c,android.R.layout.simple_spinner_item,opts);a.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);indent.setAdapter(a);root.addView(indent,top(c,8));
+ LinearLayout row=new LinearLayout(c);Button f=btn(c,R.string.json_format),m=btn(c,R.string.json_minify),v=btn(c,R.string.json_validate),copy=btn(c,R.string.json_copy);row.addView(f,new LinearLayout.LayoutParams(0,-2,1));row.addView(m,new LinearLayout.LayoutParams(0,-2,1));row.addView(v,new LinearLayout.LayoutParams(0,-2,1));root.addView(row,top(c,8));root.addView(copy,top(c,6));root.addView(status,top(c,6));
+ f.setOnClickListener(x->run(c,0));m.setOnClickListener(x->run(c,1));v.setOnClickListener(x->run(c,2));copy.setOnClickListener(x->{ClipboardManager cm=(ClipboardManager)c.getSystemService(Context.CLIPBOARD_SERVICE);if(cm!=null)cm.setPrimaryClip(ClipData.newPlainText("JSON",input.getText()));});return root;}
+ private void run(Context c,int mode){try{String s=input.getText().toString();if(mode==0){int p=indent.getSelectedItemPosition();input.setText(JsonFormatterEngine.format(s,p==0?2:4,p==2));status.setText(R.string.json_formatted);}else if(mode==1){input.setText(JsonFormatterEngine.minify(s));status.setText(R.string.json_minified_done);}else status.setText(c.getString(R.string.json_valid,JsonFormatterEngine.type(s)));}catch(RuntimeException e){status.setText(e.getMessage());}}
+ private Button btn(Context c,int id){Button b=new Button(c);b.setText(id);b.setAllCaps(false);return b;}private LinearLayout.LayoutParams lp(){return new LinearLayout.LayoutParams(-1,-2);}private LinearLayout.LayoutParams top(Context c,int n){LinearLayout.LayoutParams p=lp();p.topMargin=n;return p;}
+}
