@@ -12,8 +12,8 @@ permissions:
   contents: read
 
 jobs:
-  debug-build:
-    name: Build and unit tests
+  android-build:
+    name: Build, test and package Android variants
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,8 +30,6 @@ jobs:
         with:
           gradle-version: '8.13'
 
-      # GitHub-hosted Ubuntu images already provide ANDROID_HOME and cmdline-tools.
-      # Avoid setup-android's legacy "tools" package request, which no longer exists.
       - name: Install Android SDK packages
         run: |
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
@@ -39,18 +37,35 @@ jobs:
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Assemble debug APK
+      - name: Assemble debug and release APKs
         working-directory: apps/android
-        run: gradle --no-daemon :app:assembleFullDebug :app:assembleBazaarDebug
+        run: |
+          gradle --no-daemon :app:assembleDebug :app:assembleBazaarDebug
+          gradle --no-daemon :app:assembleRelease :app:assembleBazaarRelease
+
+      - name: Build release App Bundles
+        working-directory: apps/android
+        run: |
+          gradle --no-daemon :app:bundleRelease :app:bundleBazaarRelease
 
       - name: Run unit tests
         working-directory: apps/android
-        run: gradle --no-daemon :app:testFullDebugUnitTest :app:testBazaarDebugUnitTest
+        run: |
+          gradle --no-daemon :app:testDebugUnitTest :app:testBazaarDebugUnitTest
 
-      - name: Upload debug APK
+      - name: Verify package metadata
+        working-directory: apps/android
+        run: |
+          grep -R "ir.ax6.app" app/build/outputs/apk/release/output-metadata.json
+          grep -R "ir.ax6.coffebazaar" app/build/outputs/apk/bazaar/release/output-metadata.json
+          grep -R '"versionName": "1.1.6"' app/build/outputs/apk
+
+      - name: Upload Android build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ax6-native-debug
-          path: apps/android/app/build/outputs/apk/*/debug/*.apk
+          name: ax6-1.1.6-unsigned-release-candidates
+          path: |
+            apps/android/app/build/outputs/apk/**/*.apk
+            apps/android/app/build/outputs/bundle/**/*.aab
           if-no-files-found: error
           retention-days: 7
